@@ -15,7 +15,7 @@ Researched on 25 December 2026 against the sources linked below.
 | Installation | Free Apple ID, renewed every 7 days | None | Same as A | App Store |
 | Knows what is downloaded | Yes | No | Yes | No |
 
-**A is the only option that meets the first priority, reliable offline files.** C would need the same native parts plus a web layer. B cannot guarantee storage or background transfers. D cannot connect the library with the files inside another app.
+**A is the only option that meets the first priority, reliable offline files.** C would need the same native parts plus a web layer. B cannot guarantee storage or background transfers. D was dismissed because the library could not see files inside another app. **That was too quick, see decision 11.**
 
 The price of A is the 7-day signature of free Apple IDs. The videos stay in the Files app, so another player should be able to open them if the signature has run out.
 
@@ -47,3 +47,16 @@ The Shortcuts action comes with the app. A ready-made `.shortcut` file would hav
 
 ## 10. Installation through AltStore Classic
 First planned with SideStore. Its helper app LocalDevVPN is [no longer in the App Store](https://github.com/jkcoxson/LocalDevVPN/issues/41). AltStore Classic needs no VPN, is [made for Windows](https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows) and renews apps over Wi-Fi while AltServer runs on the PC. The release also contains a source file that both can read.
+
+## 11. Without an app of our own (open)
+Checked on 25 December 2026, after Apple began rejecting sign-ins from all sideloading tools. App Store apps need no signing and no weekly renewal.
+
+| | Infuse + a shortcut | Jellyfin on the Pi + Streamyfin |
+|---|---|---|
+| How a film gets in | A shortcut passes the Stremio link to Infuse, which [saves and downloads it](https://support.firecore.com/hc/en-us/articles/215090997-API-for-Third-Party-Apps-Services) | A small service on the Pi fetches it into Jellyfin, then Streamyfin downloads it to the iPad |
+| Posters, series, search | Done by Infuse | Done by Jellyfin |
+| Server | None | Needed for adding films, not for watching |
+| Cost | Free version, some formats need Pro (1.99 EUR a month, 19.99 a year or 99.99 once in Italy) | Free |
+| Weak points | Unclear whether downloads continue with the screen locked. No renewal of expired links | Every film is downloaded twice. Unfinished downloads are [lost when the app closes](https://github.com/streamyfin/streamyfin/issues/1701) |
+
+Neither has been tried on the iPad yet.
