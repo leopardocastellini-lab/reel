@@ -43,7 +43,7 @@ The download tests were checked by breaking the code on purpose in seven ways (w
 
 A simulator cannot show these. They have **not** been tested:
 
-1. Installing with SideStore or iloader, and refreshing after 7 days
+1. Installing with AltStore, and refreshing after 7 days
 2. "Add to Reel" in the share sheet of the installed Stremio app, and the Shortcuts action
 3. The VidHub setting in Stremio opening Reel
 4. A real Real-Debrid account and a real Torrentio link

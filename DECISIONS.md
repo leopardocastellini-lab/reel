@@ -44,3 +44,6 @@ One small wrapper instead of a dependency. The Xcode project is generated, so it
 
 ## 9. Links in Shortcuts
 The Shortcuts action comes with the app. A ready-made `.shortcut` file would have to be signed on a Mac with an iCloud account, so INSTALLATION.md describes the two steps instead.
+
+## 10. Installation through AltStore Classic
+First planned with SideStore. Its helper app LocalDevVPN is [no longer in the App Store](https://github.com/jkcoxson/LocalDevVPN/issues/41). AltStore Classic needs no VPN, is [made for Windows](https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows) and renews apps over Wi-Fi while AltServer runs on the PC. The release also contains a source file that both can read.

@@ -7,8 +7,10 @@
 - iOS decides when it wakes Reel to finish a download. Very large files may show "ready" only after Reel is opened.
 - Downloads started while Reel is in the background may be delayed, so the queue is handed over when you leave the app.
 
-**Sideloading on iPadOS 27**
-- SideStore works on iPadOS 27 for many people, but its issue list has open reports about signing in and refreshing. Installing with iloader or Sideloadly from the PC is the fallback.
+**Installation**
+- AltStore needs your PC at least once every 7 days, on the same Wi-Fi or by cable.
+- Apple changes its servers often. AltStore, SideStore and iloader all had sign-in errors in autumn 2026 that were fixed by updates, so keep them current.
+- LocalDevVPN, which SideStore used, was removed from the App Store in all countries in December 2026.
 
 **Sources**
 - Real-Debrid file names, limits and availability are outside Reel's control. If a file is gone from the service and from your account, the source must be replaced.

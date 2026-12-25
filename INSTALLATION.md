@@ -2,42 +2,45 @@
 
 You need the iPad, a USB cable, your Windows PC and an Apple ID. No Mac, no paid developer account.
 
-## 1. Install SideStore on the iPad (once)
+## 1. Install AltStore on the iPad (once)
 
-SideStore installs Reel and renews its signature on the iPad itself.
+AltStore installs Reel. Its companion on your PC, AltServer, renews the signature over Wi-Fi. No VPN is needed.
 
-1. On the iPad, install **LocalDevVPN** from the App Store and connect it once.
-2. On the PC, install **iTunes** [from Apple](https://www.apple.com/itunes/) and **iloader** from [iloader.app](https://iloader.app). Use only this site or its GitHub page.
-3. Connect the iPad by cable and confirm **Trust** on the iPad.
-4. In iloader, sign in with your Apple ID, select the iPad and choose **Install SideStore (Stable)**.
-5. On the iPad, open Settings › General › VPN & Device Management, select your Apple ID and trust it.
-6. Open Settings › Privacy & Security, scroll down and turn on **Developer Mode**. The iPad restarts.
-7. Connect LocalDevVPN, open SideStore, sign in with the same Apple ID and tap the **7 DAYS** counter next to SideStore once.
-
-Do not use SideStore 0.6.4 or older: Apple changed its servers and signing in fails. Version 0.7.0-alpha or newer is needed.
+1. On the PC, install **iTunes** from the [Microsoft Store](https://apps.microsoft.com/detail/9PB2MZ1ZMB1S).
+2. Download **AltServer for Windows** from [altstore.io](https://altstore.io) (*AltStore Classic*, not *AltStore PAL*). Extract the file and run `Setup.exe`.
+3. Type *AltServer* in the Windows search and choose **Run as administrator**. If Windows asks, allow access to private networks. Its icon appears near the clock.
+4. Connect the iPad by cable, unlock it and confirm **Trust**.
+5. In iTunes, sign in with your Apple ID, select the iPad and turn on **Sync with this iPad over Wi-Fi**.
+6. Click the AltServer icon › **Install AltStore** › your iPad, and enter your Apple ID. AltStore states that it is sent only to Apple.
+7. On the iPad, open Settings › General › **VPN & Device Management**, select your Apple ID and trust it.
+8. Open Settings › Privacy & Security, scroll down and turn on **Developer Mode**. The iPad restarts.
 
 ## 2. Install Reel
 
 1. Download `Reel.ipa` from the latest [release](../../releases/latest) in Safari on the iPad.
-2. Connect LocalDevVPN and open SideStore › My Apps › **+**, then pick `Reel.ipa`.
+2. With AltServer running on the PC and both on the same Wi-Fi, open AltStore › My Apps › **+** and pick `Reel.ipa`.
 3. If asked about app extensions, **keep** them. The extension is the "Add to Reel" entry in the share sheet.
 
 Updates work the same way: install the newer file over the old one. Your library stays.
-
-### Without SideStore
-
-Connect the iPad by cable and use **Import IPA** in iloader, or [Sideloadly](https://sideloadly.io). Repeat this every 7 days, with the same Apple ID.
 
 ## 3. Keep it running
 
 Apps installed with a free Apple ID stop opening after **7 days** unless they are renewed.
 
-- In SideStore › My Apps, tap **Refresh All** with LocalDevVPN connected. Once a week is enough.
-- **Before a trip, refresh on the day you leave.** Renewing needs internet.
-- If the signature runs out, nothing is deleted. Refresh and Reel opens again. Your films are also in the Files app under *On My iPad › Reel*, where players such as VLC or Infuse should be able to open them.
+- Let AltServer start with Windows. When the iPad is on the same Wi-Fi, AltStore renews its apps by itself during the week.
+- To be sure, open AltStore › My Apps › **Refresh All** once a week.
+- **Before a trip, refresh on the day you leave.** Renewing needs your PC and internet.
+- If the signature runs out, nothing is deleted. Refresh and Reel opens again. If AltStore itself has expired, install it again with AltServer without deleting it. Your films are also in the Files app under *On My iPad › Reel*, where players such as VLC or Infuse should be able to open them.
 - **Never delete the Reel app to fix a problem.** That deletes your library and films. Install over it instead.
 
-A free Apple ID allows 3 sideloaded apps at once, including SideStore.
+A free Apple ID allows 3 sideloaded apps at once, including AltStore.
+
+### Other ways
+
+- **By cable, without AltStore:** [iloader](https://iloader.app) (*Import IPA*) or [Sideloadly](https://sideloadly.io) install `Reel.ipa` directly from the PC. Repeat every 7 days with the same Apple ID.
+- **SideStore** renews apps without a PC, but needs a helper app. *LocalDevVPN* was removed from the App Store in all countries in December 2026. SideStore's team now points to the WireGuard app instead. Only worth it if you are often away from your PC for more than a week.
+
+Do not install Reel with two of these at once, and do not switch the Apple ID. Either can lead to a second, empty Reel.
 
 ## 4. First start
 
@@ -73,9 +76,9 @@ Only needed if Reel's own entry does not appear.
 
 | Problem | Solution |
 |---|---|
-| "Reel is no longer available" | The 7 days are over. Refresh in SideStore |
-| SideStore cannot refresh | Connect LocalDevVPN. If it still fails, renew the pairing file with iloader, or install `Reel.ipa` with iloader directly |
-| Sign-in to SideStore fails | Install the newest SideStore with iloader |
+| "Reel is no longer available" | The 7 days are over. Refresh in AltStore |
+| AltStore cannot find AltServer | Check that AltServer is running and both devices are on the same Wi-Fi. A cable always works |
+| AltServer cannot sign in | Install the newest AltServer. Version 1.8.6 fixed sign-in errors on Windows |
 | Maximum of 3 apps reached | Remove another sideloaded app |
 | "This is a title page, not a video" | You shared the film's page. Hold a stream and copy its link |
 | "This stream only exists inside Stremio" | The stream is a torrent without debrid. Choose one marked with your debrid service |
