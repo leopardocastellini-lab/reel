@@ -1,0 +1,15 @@
+Vendor/
+build/
+Generated/
+*.xcodeproj/
+.build/
+.swiftpm/
+DerivedData/
+.DS_Store
+__pycache__/
+# Never commit credentials
+.env
+*.token
+*.mobileprovision
+*.p12
+*.sqlite*
