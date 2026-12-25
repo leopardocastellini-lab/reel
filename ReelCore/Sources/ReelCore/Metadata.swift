@@ -237,6 +237,8 @@ public enum MetadataMatcher {
     public struct Ranked: Equatable, Sendable {
         public var candidate: MetadataCandidate
         public var score: Double
+        /// How closely the name alone matches, from 0 to 1.
+        public var similarity: Double
     }
 
     public static func rank(_ candidates: [MetadataCandidate], title: String, year: Int?) -> [Ranked] {
@@ -244,7 +246,8 @@ public enum MetadataMatcher {
         let peak = max(candidates.map(\.popularity).max() ?? 0, 1)
         return candidates.map { candidate in
             let names = [candidate.title, candidate.originalTitle].compactMap { $0 }.map(TitleNormalizer.key)
-            var score = names.map { similarity($0, wanted) }.max() ?? 0
+            let similarity = names.map { similarity($0, wanted) }.max() ?? 0
+            var score = similarity
             if let year, let other = candidate.year {
                 switch abs(year - other) {
                 case 0: score += 0.25
@@ -252,14 +255,17 @@ public enum MetadataMatcher {
                 default: score -= 0.3
                 }
             }
-            return Ranked(candidate: candidate, score: score + 0.08 * candidate.popularity / peak)
+            return Ranked(candidate: candidate, score: score + 0.08 * candidate.popularity / peak, similarity: similarity)
         }.sorted { $0.score > $1.score }
     }
 
-    /// The best match and whether it is good enough not to bother the user.
+    /// The best match and whether it is good enough not to bother the user. A wrong film
+    /// is worse than none, so loose matches are left to the manual search.
     public static func best(_ candidates: [MetadataCandidate], title: String, year: Int?) -> (candidate: MetadataCandidate, confident: Bool)? {
         let ranked = rank(candidates, title: title, year: year)
-        guard let first = ranked.first, first.score > 0.45 else { return nil }
+        guard let first = ranked.first else { return nil }
+        let sameYear = year != nil && first.candidate.year == year
+        guard first.similarity >= 0.85 || (sameYear && first.similarity >= 0.6) else { return nil }
         let clear = ranked.count < 2 || first.score - ranked[1].score > 0.04
         return (first.candidate, first.score >= 0.95 && (clear || year != nil))
     }

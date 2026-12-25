@@ -32,6 +32,8 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: app.reel.library
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        # Gives the unsigned simulator build a Keychain. Devices get theirs when the app is signed.
+        "CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]": UITests/Simulator.entitlements
     info:
       path: Generated/App-Info.plist
       properties:
@@ -84,7 +86,7 @@ targets:
   ReelUITests:
     type: bundle.ui-testing
     platform: iOS
-    sources: [UITests]
+    sources: [{ path: UITests, excludes: ["*.entitlements"] }]
     dependencies: [{ target: Reel }]
     settings:
       base:

@@ -118,6 +118,7 @@ class Handler(BaseHTTPRequestHandler):
             if int(ticket) != state["ticket"]: return self.reply(404, b"<html>Expired</html>", {"Content-Type": "text/html"})
             return self.file(name)
         if path.startswith("/file/"): return self.file(path[6:])
+        if path.startswith("/named/"): return self.file(f"virtual-{path.split('/')[2]}")  # /named/<size>/<any name>
         if path.startswith("/norange/"): return self.file(path[9:], ranges=False)
         if path.startswith("/html/"): return self.reply(200, b"<html><body>Please log in</body></html>", {"Content-Type": "text/html; charset=utf-8"})
         if path.startswith("/lying/"): return self.reply(200, b"<!DOCTYPE html><html><body>Error page sent as video</body></html>", {"Content-Type": "video/x-matroska"})

@@ -1,3 +1,4 @@
+import OSLog
 import ReelCore
 import SwiftUI
 
@@ -50,9 +51,11 @@ final class EventLog: @unchecked Sendable {
     static let shared = EventLog()
     private let lock = NSLock()
     private var lines: [String] = []
+    private let system = Logger(subsystem: "app.reel", category: "events")
 
     func add(_ message: String) {
         let line = "\(Date().formatted(.iso8601)) \(Redactor.redact(message))"
+        system.notice("\(line, privacy: .public)") // Already redacted.
         lock.withLock {
             lines.append(line)
             if lines.count > 400 { lines.removeFirst(lines.count - 400) }

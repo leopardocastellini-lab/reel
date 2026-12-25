@@ -248,6 +248,8 @@ final class MetadataTests: XCTestCase {
         XCTAssertEqual(MetadataMatcher.best(remakes, title: "Dune", year: 1984)?.candidate.remoteID, "1")
         XCTAssertEqual(MetadataMatcher.best(remakes, title: "Dune", year: 2021)?.confident, true)
         XCTAssertNil(MetadataMatcher.best([candidate("3", "Completely Different", 2000, 1)], title: "Dune", year: 2021))
-        XCTAssertEqual(MetadataMatcher.best([candidate("4", "Dune World", 1999, 1)], title: "Dune", year: nil)?.confident, false)
+        XCTAssertNil(MetadataMatcher.best([candidate("4", "Dune World", 1999, 1)], title: "Dune", year: nil))
+        XCTAssertNil(MetadataMatcher.best([candidate("5", "The Big Bunny", 2014, 1)], title: "Big Buck Bunny", year: 2008))
+        XCTAssertEqual(MetadataMatcher.best([candidate("6", "Dune", 1999, 1)], title: "Dune", year: 2021)?.confident, false)
     }
 }
