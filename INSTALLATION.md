@@ -38,7 +38,7 @@ A free Apple ID allows 3 sideloaded apps at once, including AltStore.
 ### Other ways
 
 - **By cable, without AltStore:** [iloader](https://iloader.app) (*Import IPA*) or [Sideloadly](https://sideloadly.io) install `Reel.ipa` directly from the PC. Repeat every 7 days with the same Apple ID.
-- **SideStore** renews apps without a PC, but needs a helper app. *LocalDevVPN* was removed from the App Store in all countries in December 2026. SideStore's team now points to the WireGuard app instead. Only worth it if you are often away from your PC for more than a week.
+- **SideStore** renews apps without a PC, but needs a helper app. *LocalDevVPN* had been removed from the App Store in all countries by December 2026. SideStore's team now points to the WireGuard app instead. Only worth it if you are often away from your PC for more than a week.
 
 Do not install Reel with two of these at once, and do not switch the Apple ID. Either can lead to a second, empty Reel.
 
