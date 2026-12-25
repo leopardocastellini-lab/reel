@@ -211,7 +211,7 @@ private struct TitleDetailContent: View {
     private var about: some View {
         VStack(alignment: .leading, spacing: 10) {
             if let original = item.title.originalTitle, original != item.title.displayTitle { fact("Original title", original) }
-            if let date = item.title.releaseDate { fact("Released", date) }
+            if let date = item.title.releaseDate { fact("Released", Format.date(date)) }
             if let language = item.title.originalLanguage { fact("Original language", Format.language(language)) }
             fact("Added", item.title.addedAt.formatted(date: .long, time: .omitted))
             if item.title.metadataState == .uncertain {
@@ -236,7 +236,7 @@ private struct EpisodeRow: View {
 
     var body: some View {
         HStack(alignment: .center, spacing: 18) {
-            Artwork(address: episode.playable.stillURL ?? item.title.backdropURL, width: 200)
+            Artwork(address: episode.playable.stillURL ?? item.title.backdropURL, width: 200, symbol: "tv")
                 .frame(width: sizeClass == .compact ? 112 : 176, height: sizeClass == .compact ? 63 : 99)
                 .background(Theme.surface)
                 .overlay(alignment: .bottom) { if episode.playable.isInProgress { ProgressLine(fraction: episode.playable.progress).padding(7) } }

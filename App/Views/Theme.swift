@@ -19,6 +19,8 @@ extension View {
 struct Artwork: View {
     let address: String?
     let width: CGFloat
+    /// Shown while there is no picture, where an empty box would look broken.
+    var symbol: String?
     @State private var image: UIImage?
     @Environment(\.displayScale) private var scale
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -28,7 +30,7 @@ struct Artwork: View {
         Color.clear.overlay {
             if let shown = image ?? address.flatMap({ ArtworkStore.shared.cached($0, width: width * scale) }) {
                 Image(uiImage: shown).resizable().scaledToFill().transition(.opacity)
-            }
+            } else if let symbol { Image(systemName: symbol).font(.title2.weight(.light)).foregroundStyle(.tertiary) }
         }
         .clipped()
         .task(id: address) {
@@ -183,6 +185,11 @@ enum Format {
     static func clock(_ seconds: Double) -> String {
         let total = max(0, Int(seconds.isFinite ? seconds : 0))
         return total >= 3600 ? String(format: "%d:%02d:%02d", total / 3600, total / 60 % 60, total % 60) : String(format: "%d:%02d", total / 60, total % 60)
+    }
+    /// Providers send "2025-02-01".
+    static func date(_ text: String) -> String {
+        guard let date = try? Date(text, strategy: .iso8601.year().month().day()) else { return text }
+        return date.formatted(Date.FormatStyle(date: .long, time: .omitted, timeZone: .gmt))
     }
     static func language(_ code: String) -> String {
         code == "multi" ? String(localized: "Multiple languages") : Locale.current.localizedString(forLanguageCode: code)?.localizedCapitalized ?? code.uppercased()

@@ -9,6 +9,7 @@
 
 **Installation**
 - AltStore needs your PC at least once every 7 days, on the same Wi-Fi or by cable.
+- Since about 22 December 2026 Apple rejects many sign-ins from all sideloading tools (*Invalid anisette data*, *-29004*). iloader works for many people after resetting its anisette state. See INSTALLATION.md.
 - Apple changes its servers often. AltStore, SideStore and iloader all had sign-in errors in autumn 2026 that were fixed by updates, so keep them current.
 - LocalDevVPN, which SideStore used, had been removed from the App Store in all countries by December 2026.
 

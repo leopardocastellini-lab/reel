@@ -84,6 +84,7 @@ struct RealDebridSettings: View {
                 if model.account == .invalid { Section { Button("Remove Token", role: .destructive) { disconnecting = true } } }
             }
         }
+        .listStyle(.insetGrouped).scrollContentBackground(.hidden).background(Theme.background)
         .navigationTitle("Real-Debrid")
         .confirmationDialog("Remove your token?", isPresented: $disconnecting, titleVisibility: .visible) { Button("Remove Token", role: .destructive) { model.disconnect(); replacing = false } } message: { Text("Downloaded films stay. New downloads from Real-Debrid need a token again.") }
     }
@@ -132,6 +133,7 @@ struct TMDBSettings: View {
                 }
             } footer: { Text("A free TMDB key adds Italian descriptions, better matches and episode pictures. Create one at themoviedb.org under Settings, API. Reel works without it.") }
         }
+        .listStyle(.insetGrouped).scrollContentBackground(.hidden).background(Theme.background)
         .navigationTitle("TMDB")
     }
 }
@@ -162,6 +164,7 @@ struct AboutView: View {
             }
             Section("Privacy") { Text("Reel has no analytics and no server of its own. Only titles and years are sent to look up information, never your links.") }
         }
+        .listStyle(.insetGrouped).scrollContentBackground(.hidden).background(Theme.background)
         .navigationTitle("About")
     }
 }

@@ -37,7 +37,7 @@ def found():
             for pattern in PATTERNS:
                 for match in re.finditer(pattern, source):
                     for raw in match.groups():
-                        if raw and not IGNORED.match(raw) and not re.match(r'^(correct|replace)\\\(|^preferred|^code\.videolan', raw): keys.add(key(raw))
+                        if raw and re.search(r'[A-Za-z]', re.sub(r'%(lld|@)', '', key(raw))) and not IGNORED.match(raw) and not re.match(r'^(correct|replace)\\\(|^preferred|^code\.videolan', raw): keys.add(key(raw))
     return keys
 
 

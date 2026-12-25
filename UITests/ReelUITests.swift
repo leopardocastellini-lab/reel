@@ -90,13 +90,13 @@ final class ReelUITests: XCTestCase {
     @MainActor private func playsForAWhile(_ name: String) async throws {
         try wait(element("surface"))
         try await Task.sleep(for: .seconds(6))
-        if !element("elapsed").exists { element("surface").tap() }
+        // Paused, the controls stay on screen, however slow the simulator is.
+        if !element("playPause").exists { element("surface").tap() }
+        try wait(element("playPause")).tap()
         let elapsed = try wait(element("elapsed")).label
         snap(name)
         XCTAssertGreaterThan(seconds(elapsed), 2, "playback did not advance: \(elapsed)")
-        if !element("closePlayer").exists { element("surface").tap() }
-        try wait(element("closePlayer")).tap()
-        XCTAssertTrue(element("closePlayer").waitForNonExistence(timeout: 10))
+        try press("closePlayer")
     }
 
     private func seconds(_ clock: String) -> Int { clock.split(separator: ":").reduce(0) { $0 * 60 + (Int($1) ?? 0) } }
@@ -151,20 +151,40 @@ final class ReelUITests: XCTestCase {
         try await Task.sleep(for: .seconds(1))
         snap("07 Series")
         app.staticTexts["Downloads"].firstMatch.tap()
-        try await Task.sleep(for: .seconds(1))
+        try wait(app.navigationBars["Downloads"], 8)
         snap("08 Downloads")
         app.staticTexts["Settings"].firstMatch.tap()
+        try wait(app.navigationBars["Settings"], 8)
         snap("09 Settings")
         try wait(element("realDebrid")).tap()
         let field = try wait(app.secureTextFields.firstMatch)
         field.tap(); field.typeText("WRONG"); try wait(element("connect")).tap()
         try wait(app.staticTexts["Real-Debrid did not accept this token."])
         field.tap(); field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 5) + "SYNTHETIC-TOKEN"); element("connect").tap()
-        try wait(app.staticTexts["synthetic"])
+        try wait(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'synthetic'")).firstMatch)
         snap("10 Real-Debrid connected")
         start(landscape: false)
         try await Task.sleep(for: .seconds(2))
         snap("11 Home portrait")
+    }
+
+    /// The real share sheet, from another app into Reel.
+    @MainActor func testShareSheetFromSafari() async throws {
+        start()
+        let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+        safari.open(URL(string: "\(server)/html/Film.2020.mkv")!)
+        try wait(safari.staticTexts["Please log in"], 40)
+        let share = safari.buttons["ShareButton"].exists ? safari.buttons["ShareButton"] : safari.buttons["Share"].firstMatch
+        try wait(share).tap()
+        let entry = safari.descendants(matching: .any).matching(NSPredicate(format: "label == 'Add to Reel'")).firstMatch
+        let found = entry.waitForExistence(timeout: 20)
+        snap("13 Share sheet")
+        guard found else { throw Missing(description: "Add to Reel is not in the share sheet") }
+        entry.tap()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 20), "Reel was not opened")
+        // The page is not a video, and Reel saying so proves that the link arrived.
+        try wait(app.staticTexts["This link is not a video"])
+        snap("14 Arrived from share sheet")
     }
 
     @MainActor func testUnusableLinksAreExplained() async throws {

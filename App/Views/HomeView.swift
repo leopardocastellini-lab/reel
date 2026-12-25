@@ -17,7 +17,12 @@ struct HomeView: View {
         .sorted { $0.2 > $1.2 }.prefix(12).map { ($0.0, $0.1) }
     }
 
-    private var featured: LibraryEntry? { continuing.first?.0 ?? recentlyDownloaded.first ?? recentlyAdded.first }
+    /// The large header needs a wide picture, so titles that have one go first.
+    private var featured: LibraryEntry? {
+        if let current = continuing.first?.0 { return current }
+        let candidates = recentlyDownloaded + recentlyAdded
+        return candidates.first { $0.title.backdropURL != nil } ?? candidates.first
+    }
     private var recentlyAdded: [LibraryEntry] { Array(items.sorted { $0.lastAddedAt > $1.lastAddedAt }.prefix(18)) }
     private var offline: [LibraryEntry] { items.filter(\.isDownloaded).sorted { TitleNormalizer.sortKey($0.title.displayTitle) < TitleNormalizer.sortKey($1.title.displayTitle) } }
     private var recentlyDownloaded: [LibraryEntry] { Array(items.filter(\.isDownloaded).sorted { ($0.lastDownloadedAt ?? .distantPast) > ($1.lastDownloadedAt ?? .distantPast) }.prefix(18)) }
@@ -116,11 +121,12 @@ struct Backdrop: View {
     let height: CGFloat
 
     var body: some View {
-        Artwork(address: title.backdropURL ?? title.posterAddress, width: 1100)
-            .frame(maxWidth: .infinity).frame(height: height)
+        let address = title.backdropURL ?? title.posterAddress
+        Artwork(address: address, width: 1100)
+            .frame(maxWidth: .infinity).frame(height: address == nil ? height * 0.75 : height)
             .background(Theme.surface)
             .overlay {
-                LinearGradient(stops: [.init(color: .clear, location: 0.25), .init(color: Theme.background.opacity(0.8), location: 0.75), .init(color: Theme.background, location: 1)], startPoint: .top, endPoint: .bottom)
+                LinearGradient(stops: [.init(color: .clear, location: 0.15), .init(color: Theme.background.opacity(0.55), location: 0.48), .init(color: Theme.background.opacity(0.93), location: 0.76), .init(color: Theme.background, location: 1)], startPoint: .top, endPoint: .bottom)
             }
     }
 }

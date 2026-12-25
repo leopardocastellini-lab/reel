@@ -2,6 +2,8 @@
 
 You need the iPad, a USB cable, your Windows PC and an Apple ID. No Mac, no paid developer account.
 
+> **December 2026: signing in often fails at the moment.** Since about 22 December, Apple rejects many sign-ins from AltStore, SideStore and iloader alike. AltServer shows *Invalid anisette data*, iloader shows *-29004*. It is not your Apple ID or your PC. Until this is fixed, use [iloader](#if-altserver-says-invalid-anisette-data) and skip section 1.
+
 ## 1. Install AltStore on the iPad (once)
 
 AltStore installs Reel. Its companion on your PC, AltServer, renews the signature over Wi-Fi. No VPN is needed.
@@ -35,9 +37,22 @@ Apps installed with a free Apple ID stop opening after **7 days** unless they ar
 
 A free Apple ID allows 3 sideloaded apps at once, including AltStore.
 
+### If AltServer says "Invalid anisette data"
+
+This is a [known fault](https://github.com/altstoreio/AltStore/issues/1906) between AltServer 1.8.6 or 1.8.7 and Apple. Reinstalling iTunes or AltServer does not reliably help. Use iloader instead:
+
+1. Close AltServer and iTunes. Connect the iPad by cable.
+2. Open **iloader** › **Settings** › **Reset Anisette State**.
+3. Under **Anisette Server**, choose **iloader**. If it fails later, try *StikStore* or *SideStore (.io)*.
+4. Close and reopen iloader, then sign in under **New Login**. A code appears on your Apple devices.
+5. If *-29004* appears, reset and try a few more times, or again some hours later. Apple accepts some attempts and rejects others.
+6. When you are signed in, choose **Import IPA** and pick `Reel.ipa`. Then trust your Apple ID and turn on Developer Mode, as in steps 7 and 8 above.
+
+Repeat **Import IPA** every 7 days with the same Apple ID, without deleting Reel. A separate free Apple ID, used only for this, keeps your main account out of it.
+
 ### Other ways
 
-- **By cable, without AltStore:** [iloader](https://iloader.app) (*Import IPA*) or [Sideloadly](https://sideloadly.io) install `Reel.ipa` directly from the PC. Repeat every 7 days with the same Apple ID.
+- **Sideloadly:** [sideloadly.io](https://sideloadly.io) also installs `Reel.ipa` from the PC and can renew it automatically. It needs iTunes and iCloud from Apple's website instead of the Microsoft Store versions.
 - **SideStore** renews apps without a PC, but needs a helper app. *LocalDevVPN* had been removed from the App Store in all countries by December 2026. SideStore's team now points to the WireGuard app instead. Only worth it if you are often away from your PC for more than a week.
 
 Do not install Reel with two of these at once, and do not switch the Apple ID. Either can lead to a second, empty Reel.
@@ -78,7 +93,7 @@ Only needed if Reel's own entry does not appear.
 |---|---|
 | "Reel is no longer available" | The 7 days are over. Refresh in AltStore |
 | AltStore cannot find AltServer | Check that AltServer is running and both devices are on the same Wi-Fi. A cable always works |
-| AltServer cannot sign in | Install the newest AltServer. Version 1.8.6 fixed sign-in errors on Windows |
+| AltServer says "Invalid anisette data" | Use iloader, see [above](#if-altserver-says-invalid-anisette-data) |
 | Maximum of 3 apps reached | Remove another sideloaded app |
 | "This is a title page, not a video" | You shared the film's page. Hold a stream and copy its link |
 | "This stream only exists inside Stremio" | The stream is a torrent without debrid. Choose one marked with your debrid service |
