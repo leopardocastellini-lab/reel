@@ -5,7 +5,7 @@
 | Level | Where | What |
 |---|---|---|
 | Core, 71 tests | WSL or any Mac: `swift test --package-path ReelCore --parallel` | Links, filenames, Real-Debrid, resolving, database, downloads, files |
-| End to end, 5 tests | iPad simulator on GitHub | The real app against `Scripts/test_server.py`, with screenshots |
+| End to end, 6 tests | iPad simulator on GitHub | The real app against `Scripts/test_server.py`, with screenshots |
 
 `Scripts/test_server.py` imitates a debrid service and its failures: redirects, expired links, error pages, dropped connections, rate limits, servers without ranges, files that change. All data is synthetic. No real account or link is used anywhere.
 
@@ -37,7 +37,7 @@ The download tests were checked by breaking the code on purpose in seven ways (w
 
 | Date | Core on Linux | Core on macOS | End to end, simulator |
 |---|---|---|---|
-| 25 Dec 2026 | 71 of 71 passed | not run yet | not run yet |
+| 25 Dec 2026 | 71 of 71 passed | passed at `b188c9c` | 3 of 5 passed at `0e2a7b1`; the corrected tests have not been run |
 
 ## Needs a real iPad
 

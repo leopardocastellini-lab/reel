@@ -1,5 +1,7 @@
 # Reel
 
+> **Paused.** Infuse with a small shortcut may cover the same need without installing an app of our own. See [INFUSE.md](INFUSE.md) and [PROGRESS.md](PROGRESS.md).
+
 A personal, offline library for films and series on iPad and iPhone. Share a stream link from Stremio, choose **Download Now** or **Add to Library**, and watch later without internet.
 
 - Files are stored **on the device**. No server is involved, and no Raspberry Pi is needed.
