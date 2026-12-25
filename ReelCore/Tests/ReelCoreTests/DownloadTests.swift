@@ -262,6 +262,24 @@ final class DownloadTests: XCTestCase {
         XCTAssertEqual(peak, 1)
     }
 
+    /// While one link takes long to resolve, other downloads must keep moving.
+    func testSlowLinkDoesNotBlockOthers() async throws {
+        let backend = ManualBackend()
+        let file = ResolvedFile(url: URL(string: "https://x.example/a.mkv")!, filename: "a.mkv", size: Int64(matroskaHead.count), container: .matroska, supportsRange: true, headHash: "h")
+        coordinator = DownloadCoordinator(store: store, secrets: secrets, paths: paths, backend: backend, settings: DownloadSettings(), segmentSize: 1 << 20, retryUnit: 0, freeSpace: { 1 << 40 },
+                                          resolve: { secret in if secret.url.contains("slow") { try await Task.sleep(nanoseconds: 30_000_000_000) }; return (file, secret) }, readRange: { _, _ in Data() })
+        let versions = try ["/file/a.mkv", "/file/b.mkv", "/file/slow.mkv"].map { try add($0, name: $0) }
+        await coordinator.start()
+        for version in versions { await coordinator.enqueue(versionID: version) }
+        XCTAssertEqual(backend.started.count, 2)
+        for (index, request) in backend.started.enumerated() {
+            let staged = folder.appendingPathComponent("\(index).seg"); try matroskaHead.write(to: staged)
+            backend.emit(.finished(request.key, staged))
+        }
+        try await waitUntil(5, message: "both quick downloads") { try store.files().count == 2 }
+        XCTAssertEqual(try state(versions[2]), .resolving)
+    }
+
     /// 700 MB, checked for constant memory use and correct content.
     func testLargeFileUsesLittleMemory() async throws {
         try open(segment: 64 << 20)

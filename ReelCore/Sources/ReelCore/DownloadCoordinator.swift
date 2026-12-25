@@ -80,8 +80,9 @@ public actor DownloadCoordinator {
     // MARK: Starting up
 
     /// Picks up where the last run ended, whether it was suspended, killed or restarted.
-    public func start() async {
+    public func start(inBackground: Bool = false) async {
         guard listener == nil else { return }
+        self.inBackground = inBackground
         // Read before listening, so work that finished in the meantime is not started twice.
         let running = await backend.active()
         for record in (try? store.downloads()) ?? [] where record.state.isActive {
@@ -218,7 +219,7 @@ public actor DownloadCoordinator {
         live[id] = nil
         await backend.cancel(downloadID: id)
         publisher.yield(.failed(versionID: record.versionID, issue))
-        await schedule()
+        await inTurn { await self.schedule() }
     }
 
     /// Obtains a working link and starts, or continues, the transfer.
@@ -252,6 +253,13 @@ public actor DownloadCoordinator {
             publisher.yield(.changed)
             launch(id, plan, segments: plan.missing)
         } catch let error as ResolveError { await fail(id, error.issue) } catch is CancellationError { try? set(id, .queued) } catch { await fail(id, Self.isDiskFull(error) ? .noSpace : .unknown) }
+    }
+
+    /// Getting a link can take a while. In the foreground this must not hold up the
+    /// events of other downloads. In the background it must finish first, because iOS
+    /// suspends Reel as soon as the last event is reported as handled.
+    private func inTurn(_ work: @escaping @Sendable () async -> Void) async {
+        if inBackground { await work() } else { Task { await work() } }
     }
 
     private func hasRoom(for plan: DownloadPlan) -> Bool { freeSpace() - plan.remainingBytes - plan.workingBytes >= settings.reserve }
@@ -301,7 +309,7 @@ public actor DownloadCoordinator {
             live[key.downloadID]?.received[key.segment] = nil
             live[key.downloadID]?.attempts[key.segment] = nil
             report(record, plan, force: true)
-            if plan.isComplete { finalize(key.downloadID); await schedule() }
+            if plan.isComplete { finalize(key.downloadID); await inTurn { await self.schedule() } }
         } catch { await fail(key.downloadID, Self.isDiskFull(error) ? .noSpace : .unknown) }
     }
 
@@ -360,7 +368,7 @@ public actor DownloadCoordinator {
             // Either iOS stopped the request, or this is the late echo of our own
             // cancellation. `retry` tells them apart by looking at what is running.
             await retry(key)
-        case .expired: await renew(id)
+        case .expired: await inTurn { await self.renew(id) }
         case .fileChanged: await fail(id, .fileChanged)
         case .noSpace: await fail(id, .noSpace)
         case .wrongContent, .server, .rateLimited, .network:
@@ -368,7 +376,7 @@ public actor DownloadCoordinator {
             live[id]?.attempts[key.segment] = attempt
             if attempt > 6 {
                 // Persistent nonsense usually means the link leads elsewhere now.
-                if failure == .wrongContent { await renew(id); return }
+                if failure == .wrongContent { await inTurn { await self.renew(id) }; return }
                 await fail(id, failure == .network ? .network : failure == .rateLimited ? .rateLimited : .server)
                 return
             }

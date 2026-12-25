@@ -149,12 +149,12 @@ public enum Reconciler {
             }
             try store.removeFile(versionID: file.versionID)
         }
-        // Leftovers of downloads that no longer exist.
+        // Leftovers of downloads that no longer exist. The folders are listed before the
+        // database is read: a download starting right now is always recorded before its
+        // file appears, so it cannot be mistaken for a leftover.
+        let found = [paths.partial, paths.staging].flatMap { (try? FileManager.default.contentsOfDirectory(at: $0, includingPropertiesForKeys: nil)) ?? [] }
         let known = Set(try store.downloads().map(\.id))
-        for folder in [paths.partial, paths.staging] {
-            for url in (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? []
-            where !known.contains(url.deletingPathExtension().lastPathComponent) { try? FileManager.default.removeItem(at: url) }
-        }
+        for url in found where !known.contains(url.deletingPathExtension().lastPathComponent) { try? FileManager.default.removeItem(at: url) }
         return report
     }
 

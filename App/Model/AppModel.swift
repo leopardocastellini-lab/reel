@@ -99,7 +99,8 @@ final class AppModel {
             startupError = nil
             reload()
             Task { for await update in coordinator.updates { receive(update) } }
-            Task { await coordinator.start() }
+            let inBackground = UIApplication.shared.applicationState == .background
+            Task { await coordinator.start(inBackground: inBackground) }
         } catch {
             log("Start failed: \(error)")
             startupError = "\(error)"
@@ -140,10 +141,17 @@ final class AppModel {
     }
 
     func enteredBackground() {
-        let task = UIApplication.shared.beginBackgroundTask(withName: "Hand over downloads")
+        var task = UIBackgroundTaskIdentifier.invalid
+        func end() {
+            guard task != .invalid else { return }
+            UIApplication.shared.endBackgroundTask(task)
+            task = .invalid
+        }
+        // iOS ends apps that overstay their background time, so the task is given back in any case.
+        task = UIApplication.shared.beginBackgroundTask(withName: "Hand over downloads") { MainActor.assumeIsolated { end() } }
         Task {
             await coordinator?.enterBackground()
-            UIApplication.shared.endBackgroundTask(task)
+            end()
         }
     }
 
