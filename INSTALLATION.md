@@ -61,7 +61,9 @@ Too many attempts can lock an Apple ID for a while. Do not change your password 
 
 ### Other ways
 
-- **Sideloadly:** [sideloadly.io](https://sideloadly.io) also installs `Reel.ipa` from the PC and can renew it automatically. It needs iTunes and iCloud from Apple's website instead of the Microsoft Store versions.
+- **Sideloadly**, from [sideloadly.io](https://sideloadly.io) only (other addresses with this name are not the official site). It installs `Reel.ipa` from the PC and can renew it automatically over Wi-Fi. Its site asks for iTunes and iCloud from Apple's website, linked there, instead of the Microsoft Store versions. On Windows it can sign in through Apple's own iTunes component, which may get past *-29004*. If one *Anisette* source fails, choose the other in its settings.
+- **Paid Apple developer account**, 99 USD a year. Reel could then come through Apple's TestFlight, without these tools and without the 7-day limit.
+- Avoid websites that sign apps with their own certificate. They can change the app, which holds your Real-Debrid token, and Apple often revokes such certificates.
 - **SideStore** renews apps without a PC, but needs a helper app. *LocalDevVPN* had been removed from the App Store in all countries by December 2026. SideStore's team now points to the WireGuard app instead. Only worth it if you are often away from your PC for more than a week.
 
 Do not install Reel with two of these at once, and do not switch the Apple ID. Either can lead to a second, empty Reel.
