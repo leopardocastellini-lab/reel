@@ -42,13 +42,22 @@ A free Apple ID allows 3 sideloaded apps at once, including AltStore.
 This is a [known fault](https://github.com/altstoreio/AltStore/issues/1906) between AltServer 1.8.6 or 1.8.7 and Apple. Reinstalling iTunes or AltServer does not reliably help. Use iloader instead:
 
 1. Close AltServer and iTunes. Connect the iPad by cable.
-2. Open **iloader** › **Settings** › **Reset Anisette State**.
-3. Under **Anisette Server**, choose **iloader**. If it fails later, try *StikStore* or *SideStore (.io)*.
-4. Close and reopen iloader, then sign in under **New Login**. A code appears on your Apple devices.
-5. If *-29004* appears, reset and try a few more times, or again some hours later. Apple accepts some attempts and rejects others.
-6. When you are signed in, choose **Import IPA** and pick `Reel.ipa`. Then trust your Apple ID and turn on Developer Mode, as in steps 7 and 8 above.
+2. Open **iloader** › **Settings** and set **Anisette Server** to **iloader**.
+3. Click **Reset Anisette State** and confirm.
+4. Sign in under **New Login**. When it works, a code appears on your Apple devices.
+5. When you are signed in, choose **Import IPA** and pick `Reel.ipa`. Then trust your Apple ID and turn on Developer Mode, as in steps 7 and 8 above.
 
 Repeat **Import IPA** every 7 days with the same Apple ID, without deleting Reel. A separate free Apple ID, used only for this, keeps your main account out of it.
+
+#### If iloader shows an error
+
+| Error | Meaning | What to do |
+|---|---|---|
+| *-29004* | Apple refused the device identity iloader made up. Your password was not checked | **Reset Anisette State, then log in again.** About half of all new identities are refused, and a refused one never works later. iloader keeps it until you reset, so logging in again without a reset cannot help. Stop after about 6 rounds and wait some hours |
+| *-20970* | A second refusal, seen in other tools since 25 December. It appears before the password is checked | Check the address for typos once. Then stop and wait for an iloader update |
+| *-22406* | Apple checked the password and refused it | Test it at [account.apple.com](https://account.apple.com). It also appears after too many attempts, so wait some hours |
+
+Too many attempts can lock an Apple ID for a while. Do not change your password because of these errors.
 
 ### Other ways
 
