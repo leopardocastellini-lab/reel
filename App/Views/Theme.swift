@@ -168,13 +168,17 @@ extension LibraryEntry {
 }
 
 enum Format {
+    private typealias Units = Set<Duration.UnitsFormatStyle.Unit>
+
     static func runtime(_ minutes: Int) -> String {
-        Duration.seconds(minutes * 60).formatted(.units(allowed: minutes >= 60 ? [.hours, .minutes] : [.minutes], width: .narrow))
+        let units: Units = minutes >= 60 ? [.hours, .minutes] : [.minutes]
+        return Duration.seconds(minutes * 60).formatted(.units(allowed: units, width: .narrow))
     }
     static func bytes(_ count: Int64) -> String { count.formatted(.byteCount(style: .file)) }
     static func speed(_ value: Double) -> String { "\(bytes(Int64(value)))/s" }
     static func remaining(_ seconds: Double) -> String {
-        Duration.seconds(max(1, seconds)).formatted(.units(allowed: seconds >= 3600 ? [.hours, .minutes] : seconds >= 60 ? [.minutes] : [.seconds], width: .abbreviated, maximumUnitCount: 2))
+        let units: Units = seconds >= 3600 ? [.hours, .minutes] : seconds >= 60 ? [.minutes] : [.seconds]
+        return Duration.seconds(max(1, seconds)).formatted(.units(allowed: units, width: .abbreviated, maximumUnitCount: 2))
     }
     static func clock(_ seconds: Double) -> String {
         let total = max(0, Int(seconds.isFinite ? seconds : 0))
