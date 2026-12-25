@@ -2,20 +2,20 @@ import XCTest
 @testable import ReelCore
 
 final class LinkTests: XCTestCase {
-    private let hash = String(repeating: "ab12", count: 10)
+    private let infoHash = String(repeating: "ab12", count: 10)
     private let key = "SYNTHETICKEY0000000000000000000000000000000000000000"
 
     func testResolverLinkFromStremio() throws {
-        let link = try LinkParser.parse("https://torrentio.strem.fun/resolve/realdebrid/\(key)/\(hash)/null/3/Example.Series.S02E04.MULTi.1080p.WEB.H265.mkv")
+        let link = try LinkParser.parse("https://torrentio.strem.fun/resolve/realdebrid/\(key)/\(infoHash)/null/3/Example.Series.S02E04.MULTi.1080p.WEB.H265.mkv")
         guard case .resolver(let info) = link.kind else { return XCTFail("\(link.kind)") }
-        XCTAssertEqual(info, ResolverInfo(service: "realdebrid", infoHash: hash, fileIndex: 3, filename: "Example.Series.S02E04.MULTi.1080p.WEB.H265.mkv"))
+        XCTAssertEqual(info, ResolverInfo(service: "realdebrid", infoHash: infoHash, fileIndex: 3, filename: "Example.Series.S02E04.MULTi.1080p.WEB.H265.mkv"))
         XCTAssertFalse("\(info)".contains(key))
     }
 
     func testResolverWithoutIndexOrName() throws {
-        let link = try LinkParser.parse("https://torrentio.strem.fun/resolve/realdebrid/\(key)/\(hash)/null/undefined")
+        let link = try LinkParser.parse("https://torrentio.strem.fun/resolve/realdebrid/\(key)/\(infoHash)/null/undefined")
         guard case .resolver(let info) = link.kind else { return XCTFail() }
-        XCTAssertEqual(info.infoHash, hash)
+        XCTAssertEqual(info.infoHash, infoHash)
         XCTAssertNil(info.fileIndex)
     }
 
@@ -43,8 +43,8 @@ final class LinkTests: XCTestCase {
     }
 
     func testThingsThatAreNotVideos() throws {
-        XCTAssertEqual(try LinkParser.parse("magnet:?xt=urn:btih:\(hash)&dn=x").kind, .magnet)
-        XCTAssertEqual(try LinkParser.parse("http://127.0.0.1:11470/\(hash)/0").kind, .stremioLocalServer)
+        XCTAssertEqual(try LinkParser.parse("magnet:?xt=urn:btih:\(infoHash)&dn=x").kind, .magnet)
+        XCTAssertEqual(try LinkParser.parse("http://127.0.0.1:11470/\(infoHash)/0").kind, .stremioLocalServer)
         XCTAssertEqual(try LinkParser.parse("https://example.com/live/master.m3u8").kind, .playlist)
         guard case .stremioPage(let page) = try LinkParser.parse("https://web.stremio.com/#/detail/series/tt0944947/tt0944947%3A2%3A4").kind else { return XCTFail() }
         XCTAssertEqual(page, StremioReference(type: "series", imdbID: "tt0944947", season: 2, episode: 4))
@@ -70,9 +70,9 @@ final class LinkTests: XCTestCase {
     }
 
     func testRedaction() {
-        let text = "GET https://torrentio.strem.fun/resolve/realdebrid/\(key)/\(hash)/null/0/Film.mkv Authorization: Bearer abc123 magnet:?xt=urn:btih:\(hash) token=xyz https://u:secretpass@h.example/x \(key)"
+        let text = "GET https://torrentio.strem.fun/resolve/realdebrid/\(key)/\(infoHash)/null/0/Film.mkv Authorization: Bearer abc123 magnet:?xt=urn:btih:\(infoHash) token=xyz https://u:secretpass@h.example/x \(key)"
         let safe = Redactor.redact(text)
-        for secret in [key, hash, "abc123", "xyz", "secretpass", "Film.mkv"] { XCTAssertFalse(safe.contains(secret), "\(secret) leaked in \(safe)") }
+        for secret in [key, infoHash, "abc123", "xyz", "secretpass", "Film.mkv"] { XCTAssertFalse(safe.contains(secret), "\(secret) leaked in \(safe)") }
         XCTAssertTrue(safe.contains("torrentio.strem.fun"))
     }
 }

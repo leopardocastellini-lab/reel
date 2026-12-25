@@ -75,7 +75,7 @@ struct Poster: View {
 /// The small mark on a poster. Only offline items and running downloads get one.
 struct StatusBadge: View {
     @Environment(AppModel.self) private var model
-    let item: LibraryItem
+    let item: LibraryEntry
 
     var body: some View {
         Group {
@@ -95,7 +95,7 @@ struct StatusBadge: View {
         .padding(7)
     }
 
-    static func isVisible(_ item: LibraryItem) -> Bool {
+    static func isVisible(_ item: LibraryEntry) -> Bool {
         item.isDownloaded || item.playables.contains { [.downloading, .resolving, .failed, .sourceExpired].contains($0.status) }
     }
 }
@@ -128,7 +128,7 @@ struct ProgressLine: View {
 }
 
 struct PosterCard: View {
-    let item: LibraryItem
+    let item: LibraryEntry
     var width: CGFloat = 170
 
     var body: some View {
@@ -151,7 +151,7 @@ struct PosterCard: View {
     }
 }
 
-extension LibraryItem {
+extension LibraryEntry {
     var subtitle: String {
         if title.kind == .show { return String(localized: "\(playables.count) episodes") }
         return title.year.map(String.init) ?? " "

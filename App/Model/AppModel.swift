@@ -381,7 +381,7 @@ final class AppModel {
         play(found.item, found.playable, version, file, paths)
     }
 
-    private func play(_ item: LibraryItem, _ playable: PlayableItem, _ version: VersionItem, _ file: LocalFile, _ paths: ReelPaths) {
+    private func play(_ item: LibraryEntry, _ playable: PlayableItem, _ version: VersionItem, _ file: LocalFile, _ paths: ReelPaths) {
         let url = paths.url(for: file)
         guard Reconciler.check(url, expectedSize: file.size) == .good else {
             edit { try $0.removeFile(versionID: version.id) }
@@ -437,7 +437,7 @@ final class AppModel {
     }
 
     /// Moves everything in `item`, or a single episode, to the title it really is.
-    func correct(_ item: LibraryItem, playableID: String?, to title: MediaTitle, season: Int?, episode: Int?) {
+    func correct(_ item: LibraryEntry, playableID: String?, to title: MediaTitle, season: Int?, episode: Int?) {
         var target: String?
         edit { store in
             if let playableID { target = try store.reassign(playableID: playableID, to: title, season: title.kind == .show ? season ?? 1 : nil, episode: title.kind == .show ? episode ?? 1 : nil) } else {

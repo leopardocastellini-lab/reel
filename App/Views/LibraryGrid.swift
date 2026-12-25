@@ -19,7 +19,7 @@ struct LibraryGrid: View {
     @Environment(AppModel.self) private var model
     @Environment(\.horizontalSizeClass) private var sizeClass
     let title: String
-    let items: [LibraryItem]
+    let items: [LibraryEntry]
     var kind: TitleKind?
     let empty: EmptyKind
     /// Enables custom order and removal from this collection.
@@ -30,13 +30,13 @@ struct LibraryGrid: View {
     @State private var selection = Set<String>()
     @State private var removing = false
 
-    private var visible: [LibraryItem] {
+    private var visible: [LibraryEntry] {
         var query = query
         query.kind = kind
         return query.apply(to: items)
     }
 
-    private var scope: [LibraryItem] { items.filter { kind == nil || $0.title.kind == kind } }
+    private var scope: [LibraryEntry] { items.filter { kind == nil || $0.title.kind == kind } }
 
     var body: some View {
         let visible = visible
@@ -58,7 +58,7 @@ struct LibraryGrid: View {
         }
     }
 
-    @ViewBuilder private func cell(_ item: LibraryItem, in visible: [LibraryItem]) -> some View {
+    @ViewBuilder private func cell(_ item: LibraryEntry, in visible: [LibraryEntry]) -> some View {
         if selecting {
             Button { if selection.remove(item.id) == nil { selection.insert(item.id) } } label: {
                 PosterCard(item: item, width: 180)
@@ -79,7 +79,7 @@ struct LibraryGrid: View {
         }
     }
 
-    private func reorder(_ moved: String?, before target: String, in visible: [LibraryItem]) -> Bool {
+    private func reorder(_ moved: String?, before target: String, in visible: [LibraryEntry]) -> Bool {
         guard let collectionID, query.sort == .custom, let moved, moved != target, let collection = model.snapshot.collections.first(where: { $0.id == collectionID }), collection.titleIDs.contains(moved) else { return false }
         var ids = collection.titleIDs
         let forward = (ids.firstIndex(of: moved) ?? 0) < (ids.firstIndex(of: target) ?? 0)
@@ -144,7 +144,7 @@ struct LibraryGrid: View {
 
     // MARK: Selection
 
-    private var chosen: [LibraryItem] { scope.filter { selection.contains($0.id) } }
+    private var chosen: [LibraryEntry] { scope.filter { selection.contains($0.id) } }
 
     private func endSelection() { selecting = false; selection = [] }
 
@@ -183,7 +183,7 @@ private struct SelectionBarButton: ButtonStyle {
 /// The two ways of removing an entry. What happens to files is always asked.
 struct RemovalChoices: View {
     @Environment(AppModel.self) private var model
-    let items: [LibraryItem]
+    let items: [LibraryEntry]
     var done: () -> Void = {}
 
     var body: some View {
@@ -221,7 +221,7 @@ struct CollectionPicker: View {
 /// Context menu shared by every poster.
 struct TitleMenu: View {
     @Environment(AppModel.self) private var model
-    let item: LibraryItem
+    let item: LibraryEntry
     var collectionID: String?
 
     var body: some View {

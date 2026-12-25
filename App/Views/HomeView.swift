@@ -5,11 +5,11 @@ struct HomeView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.horizontalSizeClass) private var sizeClass
 
-    private var items: [LibraryItem] { model.snapshot.items }
+    private var items: [LibraryEntry] { model.snapshot.items }
 
     /// Films in progress, and shows whose next episode is waiting.
-    private var continuing: [(LibraryItem, PlayableItem)] {
-        items.compactMap { item -> (LibraryItem, PlayableItem, Date)? in
+    private var continuing: [(LibraryEntry, PlayableItem)] {
+        items.compactMap { item -> (LibraryEntry, PlayableItem, Date)? in
             guard let last = item.lastPlayedAt, let next = item.nextUp, !next.playable.watched, next.isDownloaded else { return nil }
             guard next.playable.isInProgress || item.title.kind == .show else { return nil }
             return (item, next, last)
@@ -17,10 +17,10 @@ struct HomeView: View {
         .sorted { $0.2 > $1.2 }.prefix(12).map { ($0.0, $0.1) }
     }
 
-    private var featured: LibraryItem? { continuing.first?.0 ?? recentlyDownloaded.first ?? recentlyAdded.first }
-    private var recentlyAdded: [LibraryItem] { Array(items.sorted { $0.lastAddedAt > $1.lastAddedAt }.prefix(18)) }
-    private var offline: [LibraryItem] { items.filter(\.isDownloaded).sorted { TitleNormalizer.sortKey($0.title.displayTitle) < TitleNormalizer.sortKey($1.title.displayTitle) } }
-    private var recentlyDownloaded: [LibraryItem] { Array(items.filter(\.isDownloaded).sorted { ($0.lastDownloadedAt ?? .distantPast) > ($1.lastDownloadedAt ?? .distantPast) }.prefix(18)) }
+    private var featured: LibraryEntry? { continuing.first?.0 ?? recentlyDownloaded.first ?? recentlyAdded.first }
+    private var recentlyAdded: [LibraryEntry] { Array(items.sorted { $0.lastAddedAt > $1.lastAddedAt }.prefix(18)) }
+    private var offline: [LibraryEntry] { items.filter(\.isDownloaded).sorted { TitleNormalizer.sortKey($0.title.displayTitle) < TitleNormalizer.sortKey($1.title.displayTitle) } }
+    private var recentlyDownloaded: [LibraryEntry] { Array(items.filter(\.isDownloaded).sorted { ($0.lastDownloadedAt ?? .distantPast) > ($1.lastDownloadedAt ?? .distantPast) }.prefix(18)) }
 
     var body: some View {
         Group {
@@ -54,7 +54,7 @@ struct HomeView: View {
         .scrollIndicators(.hidden)
     }
 
-    @ViewBuilder private func posters(_ title: LocalizedStringKey, _ items: [LibraryItem]) -> some View {
+    @ViewBuilder private func posters(_ title: LocalizedStringKey, _ items: [LibraryEntry]) -> some View {
         if !items.isEmpty {
             Shelf(title) {
                 ForEach(items) { item in
@@ -89,7 +89,7 @@ struct Shelf<Content: View>: View {
 private struct Hero: View {
     @Environment(AppModel.self) private var model
     @Environment(\.horizontalSizeClass) private var sizeClass
-    let item: LibraryItem
+    let item: LibraryEntry
 
     var body: some View {
         ZStack(alignment: .bottomLeading) {
@@ -127,7 +127,7 @@ struct Backdrop: View {
 
 struct ContinueCard: View {
     @Environment(AppModel.self) private var model
-    let item: LibraryItem
+    let item: LibraryEntry
     let playable: PlayableItem
 
     var body: some View {

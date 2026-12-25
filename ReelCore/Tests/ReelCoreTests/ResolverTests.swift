@@ -58,7 +58,7 @@ final class RealDebridTests: XCTestCase {
 }
 
 final class ResolverTests: XCTestCase {
-    private let hash = String(repeating: "a", count: 40)
+    private let infoHash = String(repeating: "a", count: 40)
 
     private func resolver(token: Bool = false, _ answer: @escaping @Sendable (HTTPRequest) throws -> HTTPResponse) -> (SourceResolver, MockTransport) {
         let transport = MockTransport(answer)
@@ -89,7 +89,7 @@ final class ResolverTests: XCTestCase {
             default: return mediaResponse()
             }
         }
-        let result = try await resolver.resolve(LinkParser.parse("https://addon.example/resolve/realdebrid/KEY/\(hash)/null/0/Film.2024.mkv"))
+        let result = try await resolver.resolve(LinkParser.parse("https://addon.example/resolve/realdebrid/KEY/\(infoHash)/null/0/Film.2024.mkv"))
         XCTAssertEqual(result.secret.stableLink, "https://real-debrid.com/d/STABLE")
         for request in transport.requests where request.url.host != "api.real-debrid.com" { XCTAssertNil(request.headers["Authorization"]) }
     }
@@ -114,7 +114,7 @@ final class ResolverTests: XCTestCase {
             let (resolver, _) = resolver { request in
                 request.url.path.hasPrefix("/videos") ? mediaResponse() : HTTPResponse(status: 302, headers: ["Location": "https://addon.example/videos/\(name).mp4"])
             }
-            await expect(.placeholder(reason)) { _ = try await resolver.resolve(LinkParser.parse("https://addon.example/resolve/realdebrid/KEY/\(hash)/null/0/Film.mkv")) }
+            await expect(.placeholder(reason)) { _ = try await resolver.resolve(LinkParser.parse("https://addon.example/resolve/realdebrid/KEY/\(infoHash)/null/0/Film.mkv")) }
         }
     }
 
@@ -129,7 +129,7 @@ final class ResolverTests: XCTestCase {
 
     func testUnsupportedLinksFailBeforeAnyRequest() async {
         let (resolver, transport) = resolver { _ in mediaResponse() }
-        await expect(.unsupported(.magnet)) { _ = try await resolver.resolve(LinkParser.parse("magnet:?xt=urn:btih:\(hash)")) }
+        await expect(.unsupported(.magnet)) { _ = try await resolver.resolve(LinkParser.parse("magnet:?xt=urn:btih:\(infoHash)")) }
         await expect(.unsupported(.stremioLocalServer)) { _ = try await resolver.resolve(LinkParser.parse("http://127.0.0.1:11470/x/0")) }
         XCTAssertTrue(transport.requests.isEmpty)
     }
@@ -152,24 +152,24 @@ final class ResolverTests: XCTestCase {
     }
 
     func testRegenerationFallsBackToFilesInTheAccount() async throws {
-        let info = #"{"id":"T","filename":"Pack","hash":"\#(hash)","status":"downloaded","files":[{"id":1,"path":"/a/S01E01.mkv","bytes":10,"selected":1},{"id":2,"path":"/a/S01E02.mkv","bytes":20,"selected":1}],"links":["https://real-debrid.com/d/ONE","https://real-debrid.com/d/TWO"]}"#
-        let (resolver, transport) = resolver(token: true) { [hash] request in
+        let info = #"{"id":"T","filename":"Pack","hash":"\#(infoHash)","status":"downloaded","files":[{"id":1,"path":"/a/S01E01.mkv","bytes":10,"selected":1},{"id":2,"path":"/a/S01E02.mkv","bytes":20,"selected":1}],"links":["https://real-debrid.com/d/ONE","https://real-debrid.com/d/TWO"]}"#
+        let (resolver, transport) = resolver(token: true) { [infoHash] request in
             let path = request.url.path
             if request.url.host == "addon.example" { return HTTPResponse(status: 404) }
             if path.hasSuffix("/downloads") { return HTTPResponse(status: 204) }
-            if path.hasSuffix("/torrents") { return json(#"[{"id":"T","filename":"Pack","hash":"\#(hash.uppercased())","status":"downloaded","links":[]}]"#) }
+            if path.hasSuffix("/torrents") { return json(#"[{"id":"T","filename":"Pack","hash":"\#(infoHash.uppercased())","status":"downloaded","links":[]}]"#) }
             if path.hasSuffix("/torrents/info/T") { return json(info) }
             if path.hasSuffix("/unrestrict/link") { return json(#"{"id":"1","filename":"S01E02.mkv","filesize":20,"link":"https://real-debrid.com/d/TWO","download":"https://1.download.real-debrid.com/d/N/S01E02.mkv"}"#) }
             return mediaResponse(total: 20)
         }
-        let old = SourceSecret(url: "https://addon.example/resolve/realdebrid/KEY/\(hash)/null/1/S01E02.mkv", resolver: ResolverInfo(service: "realdebrid", infoHash: hash, fileIndex: 1, filename: "S01E02.mkv"), filename: "S01E02.mkv", size: 20)
+        let old = SourceSecret(url: "https://addon.example/resolve/realdebrid/KEY/\(infoHash)/null/1/S01E02.mkv", resolver: ResolverInfo(service: "realdebrid", infoHash: infoHash, fileIndex: 1, filename: "S01E02.mkv"), filename: "S01E02.mkv", size: 20)
         let result = try await resolver.resolve(old)
         XCTAssertEqual(result.secret.stableLink, "https://real-debrid.com/d/TWO")
         XCTAssertEqual(transport.requests.last { $0.url.path.hasSuffix("unrestrict/link") }.map { String(decoding: $0.body!, as: UTF8.self) }, "link=https%3A%2F%2Freal-debrid.com%2Fd%2FTWO")
     }
 
     func testMultipleFilesAskInsteadOfGuessing() throws {
-        let torrent = RealDebridTorrent(id: "T", filename: "Pack", hash: hash, status: "downloaded", links: ["l1", "l2"],
+        let torrent = RealDebridTorrent(id: "T", filename: "Pack", hash: infoHash, status: "downloaded", links: ["l1", "l2"],
                                         files: [.init(id: 1, path: "/A.mkv", bytes: 1, selected: 1), .init(id: 2, path: "/B.mkv", bytes: 2, selected: 1), .init(id: 3, path: "/n.nfo", bytes: 1, selected: 0)])
         XCTAssertThrowsError(try SourceResolver.choose(from: torrent, secret: SourceSecret(url: "x"))) { error in
             guard case ResolveError.needsChoice(let choices) = error else { return XCTFail() }
@@ -181,7 +181,7 @@ final class ResolverTests: XCTestCase {
 
     func testWrongEpisodeIsReported() async throws {
         let (resolver, _) = resolver { _ in mediaResponse(name: "Show.S01E05.mkv") }
-        let result = try await resolver.resolve(LinkParser.parse("https://addon.example/resolve/realdebrid/KEY/\(hash)/null/0/Show.S01E04.mkv"))
+        let result = try await resolver.resolve(LinkParser.parse("https://addon.example/resolve/realdebrid/KEY/\(infoHash)/null/0/Show.S01E04.mkv"))
         XCTAssertEqual(result.file.mismatchedName, "Show.S01E04.mkv")
     }
 

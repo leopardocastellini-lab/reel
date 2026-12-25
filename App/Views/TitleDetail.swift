@@ -6,7 +6,7 @@ import UniformTypeIdentifiers
 /// The one button that does the obvious next thing: play, download, or show progress.
 struct MainAction: View {
     @Environment(AppModel.self) private var model
-    let item: LibraryItem
+    let item: LibraryEntry
     let playable: PlayableItem
     var wide = false
 
@@ -68,7 +68,7 @@ private enum DetailSheet: Identifiable {
 private struct TitleDetailContent: View {
     @Environment(AppModel.self) private var model
     @Environment(\.horizontalSizeClass) private var sizeClass
-    let item: LibraryItem
+    let item: LibraryEntry
 
     @State private var season: Int?
     @State private var sheet: DetailSheet?
@@ -228,7 +228,7 @@ private struct TitleDetailContent: View {
 private struct EpisodeRow: View {
     @Environment(AppModel.self) private var model
     @Environment(\.horizontalSizeClass) private var sizeClass
-    let item: LibraryItem
+    let item: LibraryEntry
     let episode: PlayableItem
     let correct: () -> Void
     let replace: (String) -> Void
@@ -333,7 +333,7 @@ struct DownloadControl: View {
 /// Files behind one film: quality, size, where they come from and what can be done with each.
 private struct VersionList: View {
     @Environment(AppModel.self) private var model
-    let item: LibraryItem
+    let item: LibraryEntry
     let playable: PlayableItem
     let replace: (String) -> Void
     @State private var importingSubtitle: String?
@@ -389,7 +389,7 @@ private struct VersionList: View {
 private struct RenameView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
-    let item: LibraryItem
+    let item: LibraryEntry
     @State private var name = ""
 
     var body: some View {

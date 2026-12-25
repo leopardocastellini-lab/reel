@@ -117,7 +117,7 @@ public final class LibraryStore: @unchecked Sendable {
             let playables = Dictionary(grouping: try db.fetch(Playable.self, "SELECT * FROM playables ORDER BY season, episode, addedAt"), by: \.titleID)
             var snapshot = LibrarySnapshot()
             snapshot.items = try db.fetch(MediaTitle.self, "SELECT * FROM titles ORDER BY addedAt DESC").map { title in
-                LibraryItem(title: title, playables: (playables[title.id] ?? []).map { playable in
+                LibraryEntry(title: title, playables: (playables[title.id] ?? []).map { playable in
                     PlayableItem(playable: playable, versions: (versionsByPlayable[playable.id] ?? []).map {
                         VersionItem(version: $0, source: sources[$0.id], file: files[$0.id], download: downloads[$0.id])
                     })

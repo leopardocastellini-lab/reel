@@ -5,7 +5,7 @@ struct DownloadsView: View {
     @Environment(AppModel.self) private var model
 
     private struct Entry: Identifiable {
-        let item: LibraryItem, playable: PlayableItem, version: VersionItem
+        let item: LibraryEntry, playable: PlayableItem, version: VersionItem
         var id: String { version.id }
     }
 

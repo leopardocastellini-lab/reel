@@ -261,7 +261,7 @@ public struct PlayableItem: Identifiable, Equatable, Hashable, Sendable {
     public var localBytes: Int64 { versions.reduce(0) { $0 + ($1.file?.size ?? 0) } }
 }
 
-public struct LibraryItem: Identifiable, Equatable, Hashable, Sendable {
+public struct LibraryEntry: Identifiable, Equatable, Hashable, Sendable {
     public var title: MediaTitle
     public var playables: [PlayableItem]
     public var id: String { title.id }
@@ -300,18 +300,18 @@ public struct CollectionItem: Identifiable, Equatable, Hashable, Sendable {
 }
 
 public struct LibrarySnapshot: Equatable, Sendable {
-    public var items: [LibraryItem] = []
+    public var items: [LibraryEntry] = []
     public var collections: [CollectionItem] = []
     public init() {}
 
-    public func item(_ id: String?) -> LibraryItem? { items.first { $0.id == id } }
+    public func item(_ id: String?) -> LibraryEntry? { items.first { $0.id == id } }
 
-    public func locate(versionID: String) -> (item: LibraryItem, playable: PlayableItem, version: VersionItem)? {
+    public func locate(versionID: String) -> (item: LibraryEntry, playable: PlayableItem, version: VersionItem)? {
         for item in items { for playable in item.playables { for version in playable.versions where version.id == versionID { return (item, playable, version) } } }
         return nil
     }
 
-    public func locate(playableID: String) -> (item: LibraryItem, playable: PlayableItem)? {
+    public func locate(playableID: String) -> (item: LibraryEntry, playable: PlayableItem)? {
         for item in items { for playable in item.playables where playable.id == playableID { return (item, playable) } }
         return nil
     }

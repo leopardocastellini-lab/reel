@@ -27,7 +27,7 @@ public struct LibraryQuery: Equatable, Sendable {
     public mutating func clearFilters() { statuses = []; genre = nil; language = nil; resolution = nil }
 
     /// `items` must already be in custom order for the `.custom` sort.
-    public func apply(to items: [LibraryItem]) -> [LibraryItem] {
+    public func apply(to items: [LibraryEntry]) -> [LibraryEntry] {
         let words = TitleNormalizer.key(search).split(separator: " ").map(String.init)
         let filtered = items.filter { matches($0, words: words) }
         if sort == .custom { return ascending ? filtered : filtered.reversed() }
@@ -40,7 +40,7 @@ public struct LibraryQuery: Equatable, Sendable {
         }.map(\.0)
     }
 
-    private func compare(_ left: (LibraryItem, String), _ right: (LibraryItem, String)) -> ComparisonResult {
+    private func compare(_ left: (LibraryEntry, String), _ right: (LibraryEntry, String)) -> ComparisonResult {
         func order<T: Comparable>(_ a: T, _ b: T) -> ComparisonResult { a < b ? .orderedAscending : a > b ? .orderedDescending : .orderedSame }
         let (a, b) = (left.0, right.0)
         switch sort {
@@ -55,9 +55,9 @@ public struct LibraryQuery: Equatable, Sendable {
         }
     }
 
-    private func rank(_ item: LibraryItem) -> Int { item.isDownloaded ? 2 : item.isDownloading ? 1 : 0 }
+    private func rank(_ item: LibraryEntry) -> Int { item.isDownloaded ? 2 : item.isDownloading ? 1 : 0 }
 
-    private func matches(_ item: LibraryItem, words: [String]) -> Bool {
+    private func matches(_ item: LibraryEntry, words: [String]) -> Bool {
         if let kind, item.title.kind != kind { return false }
         if let genre, !item.title.genres.contains(genre) { return false }
         let versions = item.playables.flatMap(\.versions).map(\.version)
@@ -76,7 +76,7 @@ public struct LibraryQuery: Equatable, Sendable {
         return words.allSatisfy { text.contains(" \($0)") }
     }
 
-    private func holds(_ status: StatusFilter, _ item: LibraryItem) -> Bool {
+    private func holds(_ status: StatusFilter, _ item: LibraryEntry) -> Bool {
         switch status {
         case .downloaded: return item.isDownloaded
         case .notDownloaded: return !item.isDownloaded
