@@ -1,0 +1,62 @@
+name: Build
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+    paths-ignore: ["**/*.md", "docs/**"]
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+
+jobs:
+  core:
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - run: swift test --package-path ReelCore --parallel
+
+  interface:
+    runs-on: macos-26
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: workflow, device: "iPad Pro 13-inch (M5)", tests: "testCompleteWorkflow testMP4PlaysOffline" }
+          - { name: library, device: "iPad Pro 13-inch (M5)", tests: "testSeriesTokenAndSections" }
+          - { name: resilience, device: "iPad Pro 13-inch (M5)", tests: "testDownloadSurvivesTermination testUnusableLinksAreExplained" }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/cache@v4
+        with: { path: Vendor, key: "vlckit-${{ hashFiles('Scripts/fetch-vlckit.sh') }}" }
+      - run: Scripts/fetch-vlckit.sh
+      - run: brew install --quiet xcodegen && xcodegen --quiet
+      - run: Scripts/run-ui-tests.sh "${{ matrix.device }}" ${{ matrix.tests }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "screens-${{ matrix.name }}", path: "build/screens\nbuild/ui.log\nbuild/server.log", retention-days: 14 }
+
+  ipa:
+    runs-on: macos-26
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/cache@v4
+        with: { path: Vendor, key: "vlckit-${{ hashFiles('Scripts/fetch-vlckit.sh') }}" }
+      - run: Scripts/fetch-vlckit.sh
+      - run: brew install --quiet xcodegen && xcodegen --quiet
+      - run: mkdir -p build && Scripts/package-ipa.sh "${GITHUB_REF_NAME#v}" "$GITHUB_RUN_NUMBER"
+        if: startsWith(github.ref, 'refs/tags/v')
+      - run: mkdir -p build && Scripts/package-ipa.sh 1.0.0 "$GITHUB_RUN_NUMBER"
+        if: "!startsWith(github.ref, 'refs/tags/v')"
+      - uses: actions/upload-artifact@v4
+        with: { name: Reel-ipa, path: build/Reel.ipa, retention-days: 30 }
+      - if: startsWith(github.ref, 'refs/tags/v')
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release create "$GITHUB_REF_NAME" build/Reel.ipa --title "Reel ${GITHUB_REF_NAME#v}" --generate-notes
