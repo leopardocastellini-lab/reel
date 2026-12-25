@@ -1,0 +1,3412 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ added to your library": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ aggiunto alla libreria"
+          }
+        }
+      }
+    },
+    "%@ freed. Still in your library.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ liberati. I titoli restano in libreria."
+          }
+        }
+      }
+    },
+    "%@ is ready to watch offline": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ è pronto da guardare offline"
+          }
+        }
+      }
+    },
+    "%@ left": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ rimanenti"
+          }
+        }
+      }
+    },
+    "%lld episodes": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld episode"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld episodes"
+                }
+              }
+            }
+          }
+        },
+        "it": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld episodio"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld episodi"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld seasons": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld season"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld seasons"
+                }
+              }
+            }
+          }
+        },
+        "it": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld stagione"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld stagioni"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld seconds": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld secondi"
+          }
+        }
+      }
+    },
+    "%lld selected": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld selezionati"
+          }
+        }
+      }
+    },
+    "%lld titles": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld title"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld titles"
+                }
+              }
+            }
+          }
+        },
+        "it": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld titolo"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld titoli"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "A free TMDB key adds Italian descriptions, better matches and episode pictures. Create one at themoviedb.org under Settings, API. Reel works without it.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una chiave TMDB gratuita aggiunge descrizioni in italiano, riconoscimento migliore e immagini degli episodi. Creala su themoviedb.org in Impostazioni, API. Reel funziona anche senza."
+          }
+        }
+      }
+    },
+    "A video link, or text containing one.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un link a un video, o un testo che lo contiene."
+          }
+        }
+      }
+    },
+    "API Read Access Token": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token di accesso in lettura API"
+          }
+        }
+      }
+    },
+    "API token": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token API"
+          }
+        }
+      }
+    },
+    "About": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informazioni"
+          }
+        }
+      }
+    },
+    "Account": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account"
+          }
+        }
+      }
+    },
+    "Accounts": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account"
+          }
+        }
+      }
+    },
+    "Add %@ to Reel": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi %@ a Reel"
+          }
+        }
+      }
+    },
+    "Add Link": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi link"
+          }
+        }
+      }
+    },
+    "Add Subtitles": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi sottotitoli"
+          }
+        }
+      }
+    },
+    "Add a link to ${applicationName}": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi un link a ${applicationName}"
+          }
+        }
+      }
+    },
+    "Add a video link": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi il link di un video"
+          }
+        }
+      }
+    },
+    "Add as New Version and Download": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi come nuova versione e scarica"
+          }
+        }
+      }
+    },
+    "Add to Collection": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi a raccolta"
+          }
+        }
+      }
+    },
+    "Add to Favorites": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi ai preferiti"
+          }
+        }
+      }
+    },
+    "Add to Library": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi alla libreria"
+          }
+        }
+      }
+    },
+    "Add to Reel": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi a Reel"
+          }
+        }
+      }
+    },
+    "Added": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiunto"
+          }
+        }
+      }
+    },
+    "Added to New Collection. Rename it in Collections.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiunto a Nuova raccolta. Puoi rinominarla in Raccolte."
+          }
+        }
+      }
+    },
+    "Adding from Stremio": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungere da Stremio"
+          }
+        }
+      }
+    },
+    "Already in your library": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Già in libreria"
+          }
+        }
+      }
+    },
+    "Already in your library and on this device": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Già in libreria e su questo dispositivo"
+          }
+        }
+      }
+    },
+    "Always VLC": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sempre VLC"
+          }
+        }
+      }
+    },
+    "Always keep free": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lascia sempre liberi"
+          }
+        }
+      }
+    },
+    "Any": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qualsiasi"
+          }
+        }
+      }
+    },
+    "Appearance": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aspetto"
+          }
+        }
+      }
+    },
+    "Are you sure?": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confermi?"
+          }
+        }
+      }
+    },
+    "Artwork": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Immagini"
+          }
+        }
+      }
+    },
+    "Ascending": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crescente"
+          }
+        }
+      }
+    },
+    "At the same time": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In contemporanea"
+          }
+        }
+      }
+    },
+    "Audio": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio"
+          }
+        }
+      }
+    },
+    "Audio and Subtitles": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio e sottotitoli"
+          }
+        }
+      }
+    },
+    "Automatic": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatico"
+          }
+        }
+      }
+    },
+    "Available Offline": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disponibili offline"
+          }
+        }
+      }
+    },
+    "Available offline": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disponibile offline"
+          }
+        }
+      }
+    },
+    "Back %lld seconds": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indietro di %lld secondi"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annulla"
+          }
+        }
+      }
+    },
+    "Cancel Download": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annulla download"
+          }
+        }
+      }
+    },
+    "Cancel and Clear": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annulla e svuota"
+          }
+        }
+      }
+    },
+    "Cannot be reached": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non raggiungibile"
+          }
+        }
+      }
+    },
+    "Cast": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cast"
+          }
+        }
+      }
+    },
+    "Clear Artwork Cache": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Svuota cache immagini"
+          }
+        }
+      }
+    },
+    "Clear Filters": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimuovi filtri"
+          }
+        }
+      }
+    },
+    "Clear Unfinished Downloads": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elimina download incompleti"
+          }
+        }
+      }
+    },
+    "Clearing never removes titles from your library, and nothing is deleted from Real-Debrid.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Queste operazioni non tolgono mai titoli dalla libreria e non eliminano nulla da Real-Debrid."
+          }
+        }
+      }
+    },
+    "Close": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiudi"
+          }
+        }
+      }
+    },
+    "Collection not found": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raccolta non trovata"
+          }
+        }
+      }
+    },
+    "Collections": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raccolte"
+          }
+        }
+      }
+    },
+    "Connect": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collega"
+          }
+        }
+      }
+    },
+    "Connect Real-Debrid": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collega Real-Debrid"
+          }
+        }
+      }
+    },
+    "Connected": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collegato"
+          }
+        }
+      }
+    },
+    "Connected as %@": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collegato come %@"
+          }
+        }
+      }
+    },
+    "Continue": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continua"
+          }
+        }
+      }
+    },
+    "Continue Watching": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continua a guardare"
+          }
+        }
+      }
+    },
+    "Copy the link": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia il link"
+          }
+        }
+      }
+    },
+    "Copy the link of another stream in Stremio, then paste it here. Details, history and collections stay as they are.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia il link di un altro stream in Stremio e incollalo qui. Dettagli, cronologia e raccolte restano invariati."
+          }
+        }
+      }
+    },
+    "Correct Identification": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correggi titolo"
+          }
+        }
+      }
+    },
+    "Custom Order": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordine personalizzato"
+          }
+        }
+      }
+    },
+    "Custom Poster": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Locandina personalizzata"
+          }
+        }
+      }
+    },
+    "Custom Title": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titolo personalizzato"
+          }
+        }
+      }
+    },
+    "Dark": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scuro"
+          }
+        }
+      }
+    },
+    "Date Added": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data di aggiunta"
+          }
+        }
+      }
+    },
+    "Delete Collection": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elimina raccolta"
+          }
+        }
+      }
+    },
+    "Delete “%@”?": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminare “%@”?"
+          }
+        }
+      }
+    },
+    "Descending": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Decrescente"
+          }
+        }
+      }
+    },
+    "Details": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dettagli"
+          }
+        }
+      }
+    },
+    "Diagnostics": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diagnostica"
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fine"
+          }
+        }
+      }
+    },
+    "Download": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scarica"
+          }
+        }
+      }
+    },
+    "Download %@": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scarica %@"
+          }
+        }
+      }
+    },
+    "Download Existing": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scarica quello esistente"
+          }
+        }
+      }
+    },
+    "Download Existing Item": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scarica quello già in libreria"
+          }
+        }
+      }
+    },
+    "Download Next": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scarica per primo"
+          }
+        }
+      }
+    },
+    "Download Now": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scarica ora"
+          }
+        }
+      }
+    },
+    "Download Season": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scarica stagione"
+          }
+        }
+      }
+    },
+    "Download Status": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stato del download"
+          }
+        }
+      }
+    },
+    "Downloaded": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scaricato"
+          }
+        }
+      }
+    },
+    "Downloaded films stay. New downloads from Real-Debrid need a token again.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I film scaricati restano. Per nuovi download da Real-Debrid servirà di nuovo un token."
+          }
+        }
+      }
+    },
+    "Downloaded videos": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video scaricati"
+          }
+        }
+      }
+    },
+    "Downloading": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In download"
+          }
+        }
+      }
+    },
+    "Downloading %@": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download di %@ in corso"
+          }
+        }
+      }
+    },
+    "Downloads": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download"
+          }
+        }
+      }
+    },
+    "Drag posters onto it in the sidebar, or use Select in any list.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trascina le locandine sulla raccolta nella barra laterale, o usa Seleziona in un elenco."
+          }
+        }
+      }
+    },
+    "Edit Collection": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifica raccolta"
+          }
+        }
+      }
+    },
+    "English": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "English"
+          }
+        }
+      }
+    },
+    "Episode %lld": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Episodio %lld"
+          }
+        }
+      }
+    },
+    "Favorite": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preferito"
+          }
+        }
+      }
+    },
+    "Favorites": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preferiti"
+          }
+        }
+      }
+    },
+    "File": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File"
+          }
+        }
+      }
+    },
+    "File Size": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dimensione"
+          }
+        }
+      }
+    },
+    "Film and series information": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informazioni su film e serie"
+          }
+        }
+      }
+    },
+    "Films that travel with you": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I tuoi film, ovunque"
+          }
+        }
+      }
+    },
+    "Films you download are stored on this device and play without internet.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I film scaricati restano su questo dispositivo e si guardano senza internet."
+          }
+        }
+      }
+    },
+    "Filter": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtra"
+          }
+        }
+      }
+    },
+    "Find Title": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trova titolo"
+          }
+        }
+      }
+    },
+    "Find your token at real-debrid.com/apitoken. It is kept in the Keychain on this device and only ever sent to Real-Debrid.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trovi il token su real-debrid.com/apitoken. Resta nel Portachiavi di questo dispositivo e viene inviato solo a Real-Debrid."
+          }
+        }
+      }
+    },
+    "Forward %lld seconds": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avanti di %lld secondi"
+          }
+        }
+      }
+    },
+    "Free on this device": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liberi su questo dispositivo"
+          }
+        }
+      }
+    },
+    "Genre": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Genere"
+          }
+        }
+      }
+    },
+    "Group titles for a trip, a mood or a person.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raggruppa titoli per un viaggio, un umore o una persona."
+          }
+        }
+      }
+    },
+    "Hold a stream, choose Copy Stream Link, then tap + in Reel and paste. A shortcut can do this in one tap; the installation guide shows how.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tieni premuto uno stream, scegli di copiare il link dello stream, poi tocca + in Reel e incolla. Un comando rapido può farlo con un tocco: la guida all'installazione spiega come."
+          }
+        }
+      }
+    },
+    "Home": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home"
+          }
+        }
+      }
+    },
+    "In Stremio's settings, set the external player to VidHub. Tapping a stream then opens it in Reel. Do this only if you do not use VidHub.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nelle impostazioni di Stremio scegli VidHub come player esterno. Toccando uno stream si aprirà Reel. Fallo solo se non usi VidHub."
+          }
+        }
+      }
+    },
+    "In Stremio, open the list of streams, hold one, choose Copy Stream Link, and share that instead.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Stremio apri l'elenco degli stream, tienine premuto uno, copia il link dello stream e condividi quello."
+          }
+        }
+      }
+    },
+    "In Stremio, share a stream or copy its link, then choose Add to Reel. You can also paste a link here.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Stremio condividi uno stream o copiane il link, poi scegli Aggiungi a Reel. Puoi anche incollare un link qui."
+          }
+        }
+      }
+    },
+    "Is this right? Check it": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "È giusto? Controlla"
+          }
+        }
+      }
+    },
+    "Is this the right title? Check it": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "È il titolo giusto? Controlla"
+          }
+        }
+      }
+    },
+    "It is a torrent played by Stremio itself. Choose a stream from your debrid service instead.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "È un torrent riprodotto da Stremio stesso. Scegli uno stream del tuo servizio debrid."
+          }
+        }
+      }
+    },
+    "Italian needs a TMDB key. Without one, details are in English.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per l'italiano serve una chiave TMDB. Senza, i dettagli sono in inglese."
+          }
+        }
+      }
+    },
+    "Its watch history and place in collections are removed too.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verranno rimossi anche la cronologia e il posto nelle raccolte."
+          }
+        }
+      }
+    },
+    "Language": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lingua"
+          }
+        }
+      }
+    },
+    "Languages": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lingue"
+          }
+        }
+      }
+    },
+    "Largest Downloads": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download più grandi"
+          }
+        }
+      }
+    },
+    "Last Watched": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultima visione"
+          }
+        }
+      }
+    },
+    "Leave empty to use the original title.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lascia vuoto per usare il titolo originale."
+          }
+        }
+      }
+    },
+    "Light": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiaro"
+          }
+        }
+      }
+    },
+    "Limit reached, try again later": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limite raggiunto, riprova più tardi"
+          }
+        }
+      }
+    },
+    "Link": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link"
+          }
+        }
+      }
+    },
+    "Link copied. Open Reel, tap + and paste it.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link copiato. Apri Reel, tocca + e incollalo."
+          }
+        }
+      }
+    },
+    "Links and tokens are removed before anything is written here.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link e token vengono rimossi prima di scrivere qui."
+          }
+        }
+      }
+    },
+    "Lists": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elenchi"
+          }
+        }
+      }
+    },
+    "Mark as Unwatched": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segna come non visto"
+          }
+        }
+      }
+    },
+    "Mark as Watched": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segna come visto"
+          }
+        }
+      }
+    },
+    "Match System": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistema"
+          }
+        }
+      }
+    },
+    "More": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altro"
+          }
+        }
+      }
+    },
+    "Movie": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Film"
+          }
+        }
+      }
+    },
+    "Movies": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Film"
+          }
+        }
+      }
+    },
+    "Multiple languages": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Più lingue"
+          }
+        }
+      }
+    },
+    "My Collections": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le mie raccolte"
+          }
+        }
+      }
+    },
+    "Name": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nome"
+          }
+        }
+      }
+    },
+    "Needs Attention": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Da controllare"
+          }
+        }
+      }
+    },
+    "Needs attention": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Da controllare"
+          }
+        }
+      }
+    },
+    "New Collection": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuova raccolta"
+          }
+        }
+      }
+    },
+    "Next Episode": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Episodio successivo"
+          }
+        }
+      }
+    },
+    "Next episode in %lld": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prossimo episodio tra %lld"
+          }
+        }
+      }
+    },
+    "No collections yet": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ancora nessuna raccolta"
+          }
+        }
+      }
+    },
+    "No connection": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuna connessione"
+          }
+        }
+      }
+    },
+    "No downloads": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun download"
+          }
+        }
+      }
+    },
+    "No favorites yet": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ancora nessun preferito"
+          }
+        }
+      }
+    },
+    "No longer in your library": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non è più in libreria"
+          }
+        }
+      }
+    },
+    "No matches. Try the original title.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun risultato. Prova con il titolo originale."
+          }
+        }
+      }
+    },
+    "No movies yet": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ancora nessun film"
+          }
+        }
+      }
+    },
+    "No series yet": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ancora nessuna serie"
+          }
+        }
+      }
+    },
+    "No video link found": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun link a un video"
+          }
+        }
+      }
+    },
+    "Not Downloaded": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non scaricato"
+          }
+        }
+      }
+    },
+    "Not connected": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non collegato"
+          }
+        }
+      }
+    },
+    "Not enough space": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spazio insufficiente"
+          }
+        }
+      }
+    },
+    "Not the right title?": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non è il titolo giusto?"
+          }
+        }
+      }
+    },
+    "Nothing matches these filters": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun titolo corrisponde ai filtri"
+          }
+        }
+      }
+    },
+    "Nothing to watch later": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niente da guardare più tardi"
+          }
+        }
+      }
+    },
+    "Nothing was deleted.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non è stato eliminato nulla."
+          }
+        }
+      }
+    },
+    "Notify when finished": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avvisa al termine"
+          }
+        }
+      }
+    },
+    "OK": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "Off": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disattivati"
+          }
+        }
+      }
+    },
+    "On This Device": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Su questo dispositivo"
+          }
+        }
+      }
+    },
+    "One tap": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un tocco"
+          }
+        }
+      }
+    },
+    "Only on Wi-Fi": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo con Wi-Fi"
+          }
+        }
+      }
+    },
+    "Open in Another App": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri in un'altra app"
+          }
+        }
+      }
+    },
+    "Opens Reel's import screen for a video link.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apre la schermata di importazione di Reel per un link a un video."
+          }
+        }
+      }
+    },
+    "Optional": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facoltativo"
+          }
+        }
+      }
+    },
+    "Order": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordine"
+          }
+        }
+      }
+    },
+    "Original language": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lingua originale"
+          }
+        }
+      }
+    },
+    "Original title": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titolo originale"
+          }
+        }
+      }
+    },
+    "Other apps and iPadOS": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altre app e iPadOS"
+          }
+        }
+      }
+    },
+    "Pause": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausa"
+          }
+        }
+      }
+    },
+    "Pause All": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metti tutto in pausa"
+          }
+        }
+      }
+    },
+    "Pause download": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metti in pausa il download"
+          }
+        }
+      }
+    },
+    "Paused": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In pausa"
+          }
+        }
+      }
+    },
+    "Picture in Picture": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picture in Picture"
+          }
+        }
+      }
+    },
+    "Play": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riproduci"
+          }
+        }
+      }
+    },
+    "Play %@": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riproduci %@"
+          }
+        }
+      }
+    },
+    "Play Now": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riproduci ora"
+          }
+        }
+      }
+    },
+    "Play next episode automatically": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riproduci automaticamente l'episodio successivo"
+          }
+        }
+      }
+    },
+    "Playback": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riproduzione"
+          }
+        }
+      }
+    },
+    "Player": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Player"
+          }
+        }
+      }
+    },
+    "Position": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posizione"
+          }
+        }
+      }
+    },
+    "Preparing": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparazione"
+          }
+        }
+      }
+    },
+    "Preparing link": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparazione del link"
+          }
+        }
+      }
+    },
+    "Press the clock on a title to keep it here.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocca l'orologio su un titolo per tenerlo qui."
+          }
+        }
+      }
+    },
+    "Press the heart on a title to keep it here.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocca il cuore su un titolo per tenerlo qui."
+          }
+        }
+      }
+    },
+    "Privacy": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy"
+          }
+        }
+      }
+    },
+    "Reading link…": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lettura del link…"
+          }
+        }
+      }
+    },
+    "Ready to watch offline": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pronto da guardare offline"
+          }
+        }
+      }
+    },
+    "Real-Debrid": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Real-Debrid"
+          }
+        }
+      }
+    },
+    "Real-Debrid cannot be reached right now. Your token is still saved, and downloaded films keep working.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Real-Debrid non è raggiungibile in questo momento. Il token è ancora salvato e i film scaricati funzionano."
+          }
+        }
+      }
+    },
+    "Real-Debrid cannot be reached. Check your connection.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Real-Debrid non è raggiungibile. Controlla la connessione."
+          }
+        }
+      }
+    },
+    "Real-Debrid did not accept this token.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Real-Debrid non ha accettato questo token."
+          }
+        }
+      }
+    },
+    "Real-Debrid does not serve this file. Choose a different source.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Real-Debrid non fornisce questo file. Scegli un'altra sorgente."
+          }
+        }
+      }
+    },
+    "Real-Debrid or the source is limiting requests. Wait a little, then try again.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Real-Debrid o la sorgente stanno limitando le richieste. Aspetta un po', poi riprova."
+          }
+        }
+      }
+    },
+    "Real-Debrid refused this file": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Real-Debrid ha rifiutato il file"
+          }
+        }
+      }
+    },
+    "Real-Debrid rejected the token": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Real-Debrid ha rifiutato il token"
+          }
+        }
+      }
+    },
+    "Real-Debrid subscription needed": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serve un abbonamento Real-Debrid"
+          }
+        }
+      }
+    },
+    "Recently Added": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiunti di recente"
+          }
+        }
+      }
+    },
+    "Recently Downloaded": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scaricati di recente"
+          }
+        }
+      }
+    },
+    "Reel": {
+      "shouldTranslate": false
+    },
+    "Reel continues by itself when you are back online.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reel riprende da solo quando torni online."
+          }
+        }
+      }
+    },
+    "Reel downloads video files. Choose Copy Stream Link in Stremio, not Copy Magnet Link.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reel scarica file video. In Stremio copia il link dello stream, non il link magnet."
+          }
+        }
+      }
+    },
+    "Reel has no analytics and no server of its own. Only titles and years are sent to look up information, never your links.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reel non ha statistiche né un proprio server. Per cercare informazioni invia solo titoli e anni, mai i tuoi link."
+          }
+        }
+      }
+    },
+    "Reel keeps the films and series you choose on this device, so they play without internet.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reel conserva su questo dispositivo i film e le serie che scegli, così li guardi senza internet."
+          }
+        }
+      }
+    },
+    "Reel needs a secure web address that starts with https.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Reel serve un indirizzo web sicuro che inizia con https."
+          }
+        }
+      }
+    },
+    "Reel plays films with VLCKit by VideoLAN, under the LGPL 2.1 license, and with Apple's AVFoundation.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reel riproduce i film con VLCKit di VideoLAN, con licenza LGPL 2.1, e con AVFoundation di Apple."
+          }
+        }
+      }
+    },
+    "Release Year": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anno di uscita"
+          }
+        }
+      }
+    },
+    "Released": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uscita"
+          }
+        }
+      }
+    },
+    "Remove %lld": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimuovi %lld"
+          }
+        }
+      }
+    },
+    "Remove %lld titles from your library?": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimuovere %lld titoli dalla libreria?"
+          }
+        }
+      }
+    },
+    "Remove All Downloads": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimuovi tutti i download"
+          }
+        }
+      }
+    },
+    "Remove Download": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimuovi download"
+          }
+        }
+      }
+    },
+    "Remove Downloads": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimuovi download"
+          }
+        }
+      }
+    },
+    "Remove Key": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimuovi chiave"
+          }
+        }
+      }
+    },
+    "Remove Token": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimuovi token"
+          }
+        }
+      }
+    },
+    "Remove Watched Downloads": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimuovi download già visti"
+          }
+        }
+      }
+    },
+    "Remove and Delete Files": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimuovi ed elimina i file"
+          }
+        }
+      }
+    },
+    "Remove from Collection": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimuovi dalla raccolta"
+          }
+        }
+      }
+    },
+    "Remove from Favorites": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimuovi dai preferiti"
+          }
+        }
+      }
+    },
+    "Remove from Library": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimuovi dalla libreria"
+          }
+        }
+      }
+    },
+    "Remove from Watch Later": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimuovi da Guarda più tardi"
+          }
+        }
+      }
+    },
+    "Remove some downloads, or lower the reserve in Settings, then try again.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimuovi qualche download o riduci lo spazio riservato in Impostazioni, poi riprova."
+          }
+        }
+      }
+    },
+    "Remove this episode from your library?": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimuovere questo episodio dalla libreria?"
+          }
+        }
+      }
+    },
+    "Remove your token?": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimuovere il token?"
+          }
+        }
+      }
+    },
+    "Remove “%@” from your library?": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimuovere “%@” dalla libreria?"
+          }
+        }
+      }
+    },
+    "Remove, Keep Files in Files App": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimuovi, ma tieni i file nell'app File"
+          }
+        }
+      }
+    },
+    "Replace Source": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sostituisci sorgente"
+          }
+        }
+      }
+    },
+    "Replace Token": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sostituisci token"
+          }
+        }
+      }
+    },
+    "Replace and Download": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sostituisci e scarica"
+          }
+        }
+      }
+    },
+    "Resolution": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Risoluzione"
+          }
+        }
+      }
+    },
+    "Restore Original Poster": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ripristina locandina originale"
+          }
+        }
+      }
+    },
+    "Resume": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riprendi"
+          }
+        }
+      }
+    },
+    "Resume %@": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riprendi %@"
+          }
+        }
+      }
+    },
+    "Resume All": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riprendi tutto"
+          }
+        }
+      }
+    },
+    "Resume Download": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riprendi download"
+          }
+        }
+      }
+    },
+    "Runtime": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durata"
+          }
+        }
+      }
+    },
+    "Save": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva"
+          }
+        }
+      }
+    },
+    "Season": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stagione"
+          }
+        }
+      }
+    },
+    "Season %lld": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stagione %lld"
+          }
+        }
+      }
+    },
+    "Season %lld, Episode %lld": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stagione %1$lld, episodio %2$lld"
+          }
+        }
+      }
+    },
+    "Select": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleziona"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impostazioni"
+          }
+        }
+      }
+    },
+    "Share": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Condividi"
+          }
+        }
+      }
+    },
+    "Share a link from Stremio and choose Add to Reel.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Condividi un link da Stremio e scegli Aggiungi a Reel."
+          }
+        }
+      }
+    },
+    "Shows the controls": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra i comandi"
+          }
+        }
+      }
+    },
+    "Size": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dimensione"
+          }
+        }
+      }
+    },
+    "Skip by": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salta di"
+          }
+        }
+      }
+    },
+    "Skip for Now": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salta per ora"
+          }
+        }
+      }
+    },
+    "Some details could not be updated.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcuni dettagli non sono stati aggiornati."
+          }
+        }
+      }
+    },
+    "Something went wrong": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qualcosa è andato storto"
+          }
+        }
+      }
+    },
+    "Sort": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordina"
+          }
+        }
+      }
+    },
+    "Source": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sorgente"
+          }
+        }
+      }
+    },
+    "Source needs to be replaced": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sorgente da sostituire"
+          }
+        }
+      }
+    },
+    "Source replaced for %@": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sorgente di %@ sostituita"
+          }
+        }
+      }
+    },
+    "Speed": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velocità"
+          }
+        }
+      }
+    },
+    "Start": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inizia"
+          }
+        }
+      }
+    },
+    "Status": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stato"
+          }
+        }
+      }
+    },
+    "Storage": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spazio"
+          }
+        }
+      }
+    },
+    "Streaming playlists cannot be saved as one file. Choose a source that offers a video file.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le playlist in streaming non si possono salvare come un unico file. Scegli una sorgente che offre un file video."
+          }
+        }
+      }
+    },
+    "Subscription": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abbonamento"
+          }
+        }
+      }
+    },
+    "Subscription inactive": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abbonamento non attivo"
+          }
+        }
+      }
+    },
+    "Subtitles": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sottotitoli"
+          }
+        }
+      }
+    },
+    "Subtitles added": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sottotitoli aggiunti"
+          }
+        }
+      }
+    },
+    "Symbol": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simbolo"
+          }
+        }
+      }
+    },
+    "TMDB did not accept this key.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TMDB non ha accettato questa chiave."
+          }
+        }
+      }
+    },
+    "TV Series": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serie TV"
+          }
+        }
+      }
+    },
+    "That change could not be saved.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La modifica non è stata salvata."
+          }
+        }
+      }
+    },
+    "The add-on answered with a notice instead of the video. Play the stream once in Stremio, or pick another one.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'add-on ha risposto con un avviso invece del video. Riproduci lo stream una volta in Stremio, o scegline un altro."
+          }
+        }
+      }
+    },
+    "The address returned a web page or something else that is not a video file.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'indirizzo ha restituito una pagina web o qualcosa che non è un file video."
+          }
+        }
+      }
+    },
+    "The file arrived damaged": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il file è arrivato danneggiato"
+          }
+        }
+      }
+    },
+    "The file changed at the source": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il file alla sorgente è cambiato"
+          }
+        }
+      }
+    },
+    "The file is missing or damaged. Download it again.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il file manca o è danneggiato. Scaricalo di nuovo."
+          }
+        }
+      }
+    },
+    "The file is safe on your device. Another player may be able to open it.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il file è al sicuro sul dispositivo. Un altro player potrebbe riuscire ad aprirlo."
+          }
+        }
+      }
+    },
+    "The files are deleted. The titles stay in your library.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I file vengono eliminati. I titoli restano in libreria."
+          }
+        }
+      }
+    },
+    "The finished file could not be recognised as a video. Trying again starts from the beginning.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il file scaricato non è riconosciuto come video. Riprovando si ricomincia da capo."
+          }
+        }
+      }
+    },
+    "The item could not be saved.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'elemento non è stato salvato."
+          }
+        }
+      }
+    },
+    "The search service cannot be reached.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il servizio di ricerca non è raggiungibile."
+          }
+        }
+      }
+    },
+    "The server did not answer properly. Try again in a few minutes.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il server non ha risposto correttamente. Riprova tra qualche minuto."
+          }
+        }
+      }
+    },
+    "The server had a problem": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il server ha avuto un problema"
+          }
+        }
+      }
+    },
+    "The source delivered a different episode than expected.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La sorgente ha fornito un episodio diverso da quello previsto."
+          }
+        }
+      }
+    },
+    "The source is not ready": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La sorgente non è pronta"
+          }
+        }
+      }
+    },
+    "The source now offers a different file. Trying again starts from the beginning.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La sorgente ora offre un file diverso. Riprovando si ricomincia da capo."
+          }
+        }
+      }
+    },
+    "The subtitles could not be added.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I sottotitoli non sono stati aggiunti."
+          }
+        }
+      }
+    },
+    "The titles inside stay in your library.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I titoli contenuti restano in libreria."
+          }
+        }
+      }
+    },
+    "Theme": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tema"
+          }
+        }
+      }
+    },
+    "There is no video link in what you shared.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In ciò che hai condiviso non c'è un link a un video."
+          }
+        }
+      }
+    },
+    "There is not enough free space for this file.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non c'è abbastanza spazio libero per questo file."
+          }
+        }
+      }
+    },
+    "This collection is empty": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questa raccolta è vuota"
+          }
+        }
+      }
+    },
+    "This file cannot be played here": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo file non si può riprodurre qui"
+          }
+        }
+      }
+    },
+    "This is a live stream": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questa è una trasmissione in streaming"
+          }
+        }
+      }
+    },
+    "This is a title page, not a video": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questa è la pagina di un titolo, non un video"
+          }
+        }
+      }
+    },
+    "This link is not a video": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo link non è un video"
+          }
+        }
+      }
+    },
+    "This link no longer works and no fresh one could be made. Replace the source with a new link.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo link non funziona più e non è stato possibile crearne uno nuovo. Sostituisci la sorgente con un nuovo link."
+          }
+        }
+      }
+    },
+    "This server cannot resume downloads. If the transfer is interrupted, it starts again.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo server non permette di riprendere i download. Se si interrompe, si ricomincia da capo."
+          }
+        }
+      }
+    },
+    "This server cannot resume. Pausing starts over.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo server non permette di riprendere. Con la pausa si ricomincia da capo."
+          }
+        }
+      }
+    },
+    "This source needs your Real-Debrid account. Add your token in Settings.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questa sorgente richiede il tuo account Real-Debrid. Aggiungi il token in Impostazioni."
+          }
+        }
+      }
+    },
+    "This stream only exists inside Stremio": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo stream esiste solo dentro Stremio"
+          }
+        }
+      }
+    },
+    "Title": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titolo"
+          }
+        }
+      }
+    },
+    "Titles and descriptions": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titoli e descrizioni"
+          }
+        }
+      }
+    },
+    "Titles, people, genres": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titoli, persone, generi"
+          }
+        }
+      }
+    },
+    "Token rejected": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token rifiutato"
+          }
+        }
+      }
+    },
+    "Torrent links are not supported": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I link torrent non sono supportati"
+          }
+        }
+      }
+    },
+    "Try Again": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riprova"
+          }
+        }
+      }
+    },
+    "Try again. If it keeps happening, look at Diagnostics in Settings.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riprova. Se continua a succedere, guarda Diagnostica in Impostazioni."
+          }
+        }
+      }
+    },
+    "Type": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipo"
+          }
+        }
+      }
+    },
+    "Unfinished and paused downloads are cancelled and their data is deleted. The titles stay in your library.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I download incompleti e in pausa vengono annullati e i loro dati eliminati. I titoli restano in libreria."
+          }
+        }
+      }
+    },
+    "Unfinished downloads": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download incompleti"
+          }
+        }
+      }
+    },
+    "Unwatched": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non visto"
+          }
+        }
+      }
+    },
+    "Update All Details": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiorna tutti i dettagli"
+          }
+        }
+      }
+    },
+    "Update Details": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiorna dettagli"
+          }
+        }
+      }
+    },
+    "Use “%@” without details": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa “%@” senza dettagli"
+          }
+        }
+      }
+    },
+    "Valid until": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valido fino al"
+          }
+        }
+      }
+    },
+    "Version": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versione"
+          }
+        }
+      }
+    },
+    "Versions": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versioni"
+          }
+        }
+      }
+    },
+    "Video": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video"
+          }
+        }
+      }
+    },
+    "Waiting": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In attesa"
+          }
+        }
+      }
+    },
+    "Watch Later": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda più tardi"
+          }
+        }
+      }
+    },
+    "Watched": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visto"
+          }
+        }
+      }
+    },
+    "Wherever Stremio shows its share button for a stream, choose Add to Reel. If you do not see it, tap More in the share sheet and switch it on.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando Stremio mostra il pulsante di condivisione per uno stream, scegli Aggiungi a Reel. Se non lo vedi, tocca Altro nel menu di condivisione e attivalo."
+          }
+        }
+      }
+    },
+    "Which file?": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quale file?"
+          }
+        }
+      }
+    },
+    "Without a TMDB key, information comes from Cinemeta, Stremio's public catalogue.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Senza una chiave TMDB le informazioni vengono da Cinemeta, il catalogo pubblico di Stremio."
+          }
+        }
+      }
+    },
+    "You already have this title in another version": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hai già questo titolo in un'altra versione"
+          }
+        }
+      }
+    },
+    "Your Real-Debrid subscription is not active.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo abbonamento Real-Debrid non è attivo."
+          }
+        }
+      }
+    },
+    "Your library could not be opened": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non è stato possibile aprire la libreria"
+          }
+        }
+      }
+    },
+    "Your library is empty": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La tua libreria è vuota"
+          }
+        }
+      }
+    },
+    "Your token expired or was revoked. Enter a new one in Settings.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il token è scaduto o è stato revocato. Inseriscine uno nuovo in Impostazioni."
+          }
+        }
+      }
+    },
+    "free of %@": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "liberi su %@"
+          }
+        }
+      }
+    },
+    "from %@": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "da %@"
+          }
+        }
+      }
+    },
+    "https://": {
+      "shouldTranslate": false
+    }
+  },
+  "version": "1.0"
+}

@@ -114,13 +114,22 @@ struct StorageView: View {
 
     private enum Confirmation: Identifiable { case watched, temporary; var id: Self { self } }
 
-    private var files: [(id: String, name: String, title: MediaTitle, size: Int64, watched: Bool)] {
-        model.snapshot.items.flatMap { item in
-            item.playables.flatMap { playable in
-                playable.versions.compactMap { version in version.file.map { (version.id, [item.title.displayTitle, playable.playable.episodeCode].compactMap { $0 }.joined(separator: "  "), item.title, $0.size, playable.playable.watched) } }
+    private struct StoredFile: Identifiable {
+        let id: String, name: String, title: MediaTitle, size: Int64, watched: Bool
+    }
+
+    private var files: [StoredFile] {
+        var found: [StoredFile] = []
+        for item in model.snapshot.items {
+            for playable in item.playables {
+                let name = [item.title.displayTitle, playable.playable.episodeCode].compactMap { $0 }.joined(separator: "  ")
+                for version in playable.versions {
+                    guard let file = version.file else { continue }
+                    found.append(StoredFile(id: version.id, name: name, title: item.title, size: file.size, watched: playable.playable.watched))
+                }
             }
         }
-        .sorted { $0.3 > $1.3 }
+        return found.sorted { $0.size > $1.size }
     }
 
     var body: some View {
@@ -137,7 +146,7 @@ struct StorageView: View {
                 .listRowBackground(Theme.surface)
             if !files.isEmpty {
                 Section("Largest Downloads") {
-                    ForEach(files, id: \.id) { file in
+                    ForEach(files) { file in
                         HStack(spacing: 14) {
                             Poster(title: file.title, width: 50).frame(width: 36)
                             VStack(alignment: .leading, spacing: 2) { Text(verbatim: file.name).lineLimit(1); if file.watched { Text("Watched").font(.caption).foregroundStyle(.secondary) } }

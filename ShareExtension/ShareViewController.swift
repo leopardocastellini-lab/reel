@@ -20,7 +20,7 @@ final class ShareViewController: UIViewController {
         if await open(url) { extensionContext?.completeRequest(returningItems: nil); return }
         // Reel could not be opened from here: leave the link where its Paste button finds it, for two minutes.
         UIPasteboard.general.setItems([[UTType.plainText.identifier: text]], options: [.localOnly: true, .expirationDate: Date().addingTimeInterval(120)])
-        fail(String(localized: "Link copied. Open Reel and tap Paste Link."))
+        fail(String(localized: "Link copied. Open Reel, tap + and paste it."))
     }
 
     /// Links can arrive as URLs or as text, and Stremio may attach both.

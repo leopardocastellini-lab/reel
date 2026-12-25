@@ -59,4 +59,6 @@ jobs:
         with: { name: Reel-ipa, path: build/Reel.ipa, retention-days: 30 }
       - if: startsWith(github.ref, 'refs/tags/v')
         env: { GH_TOKEN: "${{ github.token }}" }
-        run: gh release create "$GITHUB_REF_NAME" build/Reel.ipa --title "Reel ${GITHUB_REF_NAME#v}" --generate-notes
+        run: |
+          python3 Scripts/make-source.py "$GITHUB_REPOSITORY" "${GITHUB_REF_NAME#v}" build/Reel.ipa build/sidestore.json
+          gh release create "$GITHUB_REF_NAME" build/Reel.ipa build/sidestore.json --title "Reel ${GITHUB_REF_NAME#v}" --generate-notes

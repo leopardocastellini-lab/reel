@@ -205,7 +205,7 @@ struct CollectionPicker: View {
         ForEach(model.snapshot.collections) { item in
             let contained = titleIDs.allSatisfy(item.titleIDs.contains)
             Button {
-                model.edit { contained ? try $0.remove(titleIDs: titleIDs, from: item.id) : try $0.add(titleIDs: titleIDs, to: item.id) }
+                model.edit { try contained ? $0.remove(titleIDs: titleIDs, from: item.id) : $0.add(titleIDs: titleIDs, to: item.id) }
                 done()
             } label: { Label(item.collection.name, systemImage: contained ? "checkmark" : item.collection.symbol) }
         }

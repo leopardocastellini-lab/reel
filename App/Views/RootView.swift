@@ -121,7 +121,7 @@ struct CompactRoot: View {
 
     var body: some View {
         TabView(selection: Binding(get: { tab }, set: { model.section = $0 })) {
-            SectionStack(section: tab == .home ? model.section ?? .home : .home).tabItem { Label("Home", systemImage: "house") }.tag(LibrarySection.home)
+            SectionStack(section: .home).tabItem { Label("Home", systemImage: "house") }.tag(LibrarySection.home)
             SectionStack(section: .movies).tabItem { Label("Movies", systemImage: "film") }.tag(LibrarySection.movies)
             SectionStack(section: .shows).tabItem { Label("TV Series", systemImage: "tv") }.tag(LibrarySection.shows)
             SectionStack(section: .downloads).tabItem { Label("Downloads", systemImage: "arrow.down.circle") }.tag(LibrarySection.downloads)
@@ -138,9 +138,6 @@ struct CompactRoot: View {
 }
 
 private struct CompactMore: View {
-    @Environment(AppModel.self) private var model
-    @State private var route: [LibrarySection] = []
-
     var body: some View {
         NavigationStack {
             List {
