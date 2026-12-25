@@ -246,7 +246,7 @@ public enum MetadataMatcher {
         let peak = max(candidates.map(\.popularity).max() ?? 0, 1)
         return candidates.map { candidate in
             let names = [candidate.title, candidate.originalTitle].compactMap { $0 }.map(TitleNormalizer.key)
-            let similarity = names.map { similarity($0, wanted) }.max() ?? 0
+            let similarity = names.map { Self.similarity($0, wanted) }.max() ?? 0
             var score = similarity
             if let year, let other = candidate.year {
                 switch abs(year - other) {
